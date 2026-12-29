@@ -1,0 +1,201 @@
+{
+  "id": "vileborn",
+  "title": "Vileborn",
+  "type": "system",
+  "description": "Sistema para Vileborn: Abraza tu Oscuridad, el juego de rol nobledark de Claudio Pustorino. Creación guiada, pruebas y dado oscuro, herencias, dones e impulso, lazos, ensueño, retos con detonantes y mesa de la Oscuridad.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "vileborn.mjs"
+  ],
+  "styles": [
+    "styles/vileborn.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (interfaz en español)",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "vilnacido": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "reto": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "secundario": {
+        "htmlFields": [
+          "notas"
+        ]
+      }
+    },
+    "Item": {
+      "trasfondo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "herencia": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "aptitud": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "don": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "recurso": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "trasfondos",
+      "label": "Trasfondos y aptitudes",
+      "path": "packs/trasfondos",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "herencias",
+      "label": "Herencias oscuras y dones",
+      "path": "packs/herencias",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "recursos",
+      "label": "Recursos",
+      "path": "packs/recursos",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "vilnacidos",
+      "label": "Vilnacido de ejemplo",
+      "path": "packs/vilnacidos",
+      "type": "Actor",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "retos",
+      "label": "Vilipendiados y otros retos",
+      "path": "packs/retos",
+      "type": "Actor",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "secundarios",
+      "label": "Personajes secundarios",
+      "path": "packs/secundarios",
+      "type": "Actor",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tablas",
+      "label": "Tablas",
+      "path": "packs/tablas",
+      "type": "RollTable",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reglas",
+      "label": "Pantalla de la Oscuridad",
+      "path": "packs/reglas",
+      "type": "JournalEntry",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Vileborn",
+      "sorting": "m",
+      "color": "#5a0d16",
+      "packs": [
+        "trasfondos",
+        "herencias",
+        "recursos",
+        "vilnacidos",
+        "retos",
+        "secundarios",
+        "tablas",
+        "reglas"
+      ]
+    }
+  ],
+  "socket": true,
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "heridas",
+  "url": "https://github.com/elfonochasis/foundryvtt_vileborn",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_vileborn/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_vileborn/releases/latest/download/vileborn.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_vileborn/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_vileborn#readme"
+}

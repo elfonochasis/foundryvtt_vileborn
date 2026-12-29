@@ -1,0 +1,78 @@
+<div class="vb-pagina vb-{{clave}} {{#if s.fuera}}vb-fuera{{/if}}" style="--marea:{{marea}}">
+<div class="vb-marea" aria-hidden="true"></div>
+<header class="vb-titulo">
+  {{#if edicion}}<input type="text" name="name" value="{{actor.name}}" aria-label="Nombre" placeholder="Nombre">{{else}}<h1>{{actor.name}}</h1>{{/if}}
+  {{#if edicion}}<input class="vb-lema" type="text" name="system.lema" value="{{s.lema}}" aria-label="Lema" placeholder="Una frase que te defina">{{else if s.lema}}<p class="vb-lema">«{{s.lema}}»</p>{{/if}}
+  {{#if editable}}<div class="vb-herramientas">
+    <button type="button" data-action="editar" class="{{#if edicion}}activo{{/if}}" aria-pressed="{{edicion}}" data-tooltip="{{#if edicion}}Terminar la edición{{else}}Editar la hoja{{/if}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pen{{/if}}"></i></button>
+    <button type="button" data-action="crear" data-tooltip="Creación guiada"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>{{/if}}
+</header>
+{{#if sinCrear}}{{#if editable}}<div class="vb-bienvenida"><p>Este vilnacido aún no tiene pasado ni herencia.</p><button type="button" class="vb-boton" data-action="crear">Crear vilnacido</button></div>{{/if}}{{/if}}
+
+<section class="vb-escenario">
+  <div class="vb-centro">
+    <button type="button" class="vb-figura {{#if figura.emblema}}vb-emblema{{/if}} {{#if figura.propia}}vb-propia{{/if}}" data-action="elegirImagen" data-tooltip="Cambiar la imagen" aria-label="Cambiar la imagen">{{#if figura.img}}<img src="{{figura.img}}" alt="">{{/if}}</button>
+    {{> "systems/vileborn/templates/parte-anillo.hbs"}}
+    <div class="vb-enfoques-arco">
+      {{#each enfoques}}<div class="vb-enfoque vb-e{{i}} {{#if malo}}malo{{/if}} {{#if sube}}sube{{/if}}">
+        {{#if ../edicion}}<label><span>{{label}}</span><select name="system.enfoques.{{k}}" data-dtype="Number">{{selectOptions ../tamanos selected=base}}</select></label>
+        {{else}}<button type="button" class="vb-probar" data-action="probar" data-k="{{k}}" data-tooltip="{{nota}}. Clic: prueba. Mayús: tira ya con dificultad 5"><span>{{label}}</span><b>d{{caras}}</b>{{#if b}}<em>{{b}}</em>{{/if}}{{#if v}}<em class="vb-v">{{#if (gt v 0)}}ventaja{{else}}desv.{{/if}}</em>{{/if}}</button>
+        <button type="button" class="vb-reac" data-action="reaccionar" data-k="{{k}}" data-tooltip="Reaccionar con {{label}}" aria-label="Reaccionar con {{label}}"><i class="fa-solid fa-shield-halved"></i></button>{{/if}}
+      </div>{{/each}}
+    </div>
+    <span class="vb-lado vb-izq">Personalidad</span><span class="vb-lado vb-der">Entrenamiento</span>
+    {{#each personalidad}}<div class="vb-rasgo vb-r{{i}} {{#if no}}anulado{{/if}} {{#if subrayado}}subrayado{{/if}} {{#if largo}}largo{{/if}}">{{#if ../editable}}<button type="button" data-action="rasgo" data-g="{{g}}" data-i="{{i}}" {{#unless t}}aria-label="Añadir un rasgo de personalidad"{{/unless}}>{{#if t}}{{t}}{{else}}<i class="fa-solid fa-plus"></i>{{/if}}</button>{{#if ../edicion}}{{#if t}}<button type="button" class="vb-quita" data-action="quitarRasgo" data-g="{{g}}" data-i="{{i}}" aria-label="Quitar {{t}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}{{/if}}{{else}}<span>{{t}}</span>{{/if}}</div>{{/each}}
+    {{#each entrenamiento}}<div class="vb-rasgo vb-d{{i}} {{#if no}}anulado{{/if}} {{#if largo}}largo{{/if}}">{{#if ../editable}}<button type="button" data-action="rasgo" data-g="{{g}}" data-i="{{i}}" {{#unless t}}aria-label="Añadir un rasgo de entrenamiento"{{/unless}}>{{#if t}}{{t}}{{else}}<i class="fa-solid fa-plus"></i>{{/if}}</button>{{#if ../edicion}}{{#if t}}<button type="button" class="vb-quita" data-action="quitarRasgo" data-g="{{g}}" data-i="{{i}}" aria-label="Quitar {{t}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}{{/if}}{{else}}<span>{{t}}</span>{{/if}}</div>{{/each}}
+  </div>
+
+  <div class="vb-col vb-col-izq">
+    <section><h2>Trasfondo{{#if trasfondo}}: <button type="button" class="vb-enlace" data-item-id="{{trasfondo.id}}" data-action="abrir">{{trasfondo.name}}</button>{{/if}}</h2>
+      {{#if aptitud}}<div class="vb-aptitud" data-item-id="{{aptitud.id}}" draggable="true"><p><button type="button" class="vb-enlace" data-action="abrir"><b>{{aptitud.name}}</b></button>. {{aptitud.system.texto}}</p>
+        {{#if aptitudActiva}}<button type="button" class="vb-boton vb-mini" data-action="aptitud" {{#if aptitud.system.usada}}disabled{{/if}}>{{#if aptitud.system.usada}}Usada en esta sesión{{else}}Usar{{/if}}</button>{{#if aptitud.system.usada}}<button type="button" class="vb-icono" data-action="reponer" data-tooltip="Volver a tenerla disponible" aria-label="Volver a tenerla disponible"><i class="fa-solid fa-rotate-left"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="vb-vacio">Arrastra un trasfondo y una aptitud del compendio.</p>{{/if}}</section>
+    <section><h2>Motivaciones</h2>{{#if sinMotivos}}<p class="vb-traba">{{sinMotivos}}</p>{{/if}}
+      {{#each motivos}}<div class="vb-motivo {{#if marcada}}gastado{{/if}}"><button type="button" class="vb-casilla {{#if marcada}}puesta{{/if}}" data-action="recuperar" data-cual="{{q}}" aria-pressed="{{marcada}}" aria-label="{{label}} usada" data-tooltip="{{#if marcada}}Recuperar tras un progreso significativo{{else}}Marcar sin usar{{/if}}"></button><div><button type="button" class="vb-enlace" data-action="motivarse" data-cual="{{q}}" data-tooltip="Usar: marca la casilla"><b>{{label}}</b></button> <i>{{nota}}</i><textarea name="system.{{q}}.texto" rows="2" aria-label="{{label}}" placeholder="{{#if (eq q "deber")}}Lo que te ordena la Orden{{else}}Lo que de verdad te importa{{/if}}" {{#unless ../editable}}disabled{{/unless}}>{{texto}}</textarea></div></div>{{/each}}</section>
+    <section><h2>Lazos {{#if editable}}<button type="button" class="vb-icono" data-action="lazos" data-tooltip="Añadir a los demás vilnacidos, con un 4" aria-label="Añadir a los demás vilnacidos"><i class="fa-solid fa-user-plus"></i></button>{{/if}}</h2>{{#if sinLazos}}<p class="vb-traba">{{sinLazos}}</p>{{/if}}
+      {{#each lazos}}<div class="vb-lazo {{#if usado}}gastado{{/if}}"><button type="button" class="vb-casilla {{#if usado}}puesta{{/if}} {{#if medio}}media{{/if}}" data-action="lazo" data-que="usos" data-i="{{i}}" aria-label="Lazo con {{nombre}} usado" data-tooltip="Se usa desde la tirada del otro y se recupera al cambiar de acto"></button>
+        {{#if ../edicion}}<input type="text" name="system.lazos.{{i}}.nombre" value="{{nombre}}" aria-label="Nombre">{{else}}<span>{{nombre}}</span>{{/if}}
+        <span class="vb-valor">{{#if ../editable}}<button type="button" data-action="lazo" data-que="-1" data-i="{{i}}" aria-label="Debilitar">−</button>{{/if}}<b>{{valor}}</b>{{#if ../editable}}<button type="button" data-action="lazo" data-que="1" data-i="{{i}}" aria-label="Fortalecer">+</button>{{/if}}</span>{{#if ../edicion}}<button type="button" class="vb-icono" data-action="lazo" data-que="quitar" data-i="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>{{/if}}</div>{{else}}<p class="vb-vacio">Pulsa el icono para anotar a tus compañeros.</p>{{/each}}</section>
+    <section><h2>Recursos {{#if editable}}<button type="button" class="vb-icono" data-action="compendio" data-pack="recursos" data-tooltip="Abrir el compendio de recursos" aria-label="Abrir el compendio de recursos"><i class="fa-solid fa-book-open"></i></button><button type="button" class="vb-icono" data-action="nuevo" data-tipo="recurso" data-tooltip="Recurso nuevo" aria-label="Recurso nuevo"><i class="fa-solid fa-plus"></i></button>{{/if}}</h2>
+      {{#each recursos}}<div class="vb-recurso" data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><button type="button" class="vb-enlace" data-action="abrir" data-tooltip="{{system.texto}}">{{name}}{{#if system.consumible}} ×{{system.cantidad}}{{/if}}</button>{{#if ../editable}}<button type="button" class="vb-icono" data-action="recurso" data-tooltip="{{#if system.consumible}}Usar y gastar{{else}}Mostrar en el chat{{/if}}" aria-label="Usar {{name}}"><i class="fa-solid {{#if system.consumible}}fa-fire{{else}}fa-comment{{/if}}"></i></button>{{#if ../edicion}}<button type="button" class="vb-icono" data-action="borrar" aria-label="Eliminar {{name}}"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</div>{{/each}}
+      <div class="vb-ensueno"><i class="fa-solid fa-syringe" aria-hidden="true"></i><span>Ensueño</span><span class="vb-valor">{{#if editable}}<button type="button" data-action="dosis" data-n="-1" aria-label="Quitar una dosis">−</button>{{/if}}<b>{{s.ensueno}}</b>{{#if editable}}<button type="button" data-action="dosis" data-n="1" aria-label="Añadir una dosis">+</button>{{/if}}</span></div>
+      {{#if editable}}<div class="vb-fila"><button type="button" class="vb-boton vb-mini" data-action="ensueno">Consumir</button><button type="button" class="vb-boton vb-mini" data-action="fabricar">Fabricar</button></div>{{/if}}
+      {{#if s.adiccion}}<p class="vb-adiccion">Adicción: {{s.adiccion}}. La Oscuridad puede gastarla para complicarte la vida.</p>{{/if}}{{#if s.ensuenoPendiente}}<p class="vb-adiccion">El ensueño hará efecto al final de la escena.</p>{{/if}}</section>
+  </div>
+
+  <div class="vb-col vb-col-der">
+    <section><h2>Estados</h2>{{#each estados}}<button type="button" class="vb-estado {{#if puesto}}puesto{{/if}}" data-action="estado" data-k="{{k}}" aria-pressed="{{puesto}}" {{#unless ../editable}}disabled{{/unless}} data-tooltip="{{#if puesto}}Quitar{{else}}Sufrir. Mayús: marcar sin más{{/if}}"><span><b>{{label}}</b><i>{{#if ignora}}Ignoras el efecto{{else}}{{nota}}{{/if}}</i></span><span class="vb-casilla {{#if puesto}}puesta{{/if}}" aria-hidden="true"></span></button>{{/each}}</section>
+    <section><h2>Heridas</h2>{{#each heridas}}<div class="vb-herida {{#if puesta}}puesta{{/if}}"><input type="text" {{#if puesta}}name="system.heridas.textos.{{i}}"{{else}}disabled{{/if}} value="{{texto}}" aria-label="Descripción de la herida {{n}}" placeholder="{{#if puesta}}¿Qué te ha pasado?{{/if}}"><button type="button" class="vb-casilla vb-sangre {{#if puesta}}puesta{{/if}}" data-action="herida" data-n="{{n}}" aria-pressed="{{puesta}}" aria-label="Herida {{n}}" {{#unless ../editable}}disabled{{/unless}}></button></div>{{/each}}
+      <div class="vb-herida vb-ko {{#if s.fuera}}puesta{{/if}}"><span><b>Fuera de juego</b><i>No puedes actuar ni enfrentarte a pruebas</i></span><button type="button" class="vb-casilla vb-sangre {{#if s.fuera}}puesta{{/if}}" data-action="herida" data-n="4" aria-pressed="{{s.fuera}}" aria-label="Fuera de juego" {{#unless editable}}disabled{{/unless}}></button></div>
+      {{#if s.fuera}}{{#if editable}}<button type="button" class="vb-boton vb-mini" data-action="volver">Volver al juego</button>{{/if}}{{/if}}</section>
+    {{#if (or efectos.length activos.length)}}<section><h2>En curso</h2><ul class="vb-efectos">{{#each efectos}}<li><span><b>{{nombre}}</b> {{texto}}</span>{{#if ../editable}}{{#if dados}}<button type="button" class="vb-icono" data-action="tentaculos" data-tooltip="Tirar 2d8" aria-label="Tirar 2d8"><i class="fa-solid fa-dice"></i></button>{{/if}}<button type="button" class="vb-icono" data-action="quitarEfecto" data-i="{{i}}" data-tooltip="Terminar" aria-label="Terminar {{nombre}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}{{#each activos}}<li><span><b>{{origen}}</b> {{texto}}</span></li>{{/each}}</ul></section>{{/if}}
+  </div>
+</section>
+
+<section class="vb-suelo">
+  {{> "systems/vileborn/templates/parte-suelo.hbs"}}
+  <div class="vb-herencia" {{#if herencia}}data-item-id="{{herencia.id}}"{{/if}}>
+    <p class="vb-rotulo">Herencia oscura</p>
+    <h2>{{#if herencia}}<button type="button" class="vb-enlace" data-action="abrir">{{herencia.name}}</button>{{else}}Sin herencia{{/if}}</h2>
+    <div class="vb-marcas">{{#each marcas}}<button type="button" class="vb-marca {{#if puesta}}puesta{{/if}}" data-action="marca" data-n="{{n}}" aria-pressed="{{puesta}}" aria-label="Marca {{n}} de la herencia" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
+    <p class="vb-fuerza">{{fuerza}}</p>
+    {{#if editable}}<button type="button" class="vb-boton" data-action="explorar" {{#if (eq s.marcas 3)}}disabled{{/if}}>{{#if (eq s.marcas 3)}}Cede a tu impulso para volver a explorarla{{else}}Explorar la herencia{{/if}}</button>{{/if}}
+    <p class="vb-rotulo">Impulso</p>
+    <h3>{{herencia.system.impulso}}</h3><p class="vb-voz">{{impulsoTexto}}</p>
+    {{#if editable}}<div class="vb-fila"><button type="button" class="vb-boton vb-mini" data-action="tentar" {{#unless nMarcas}}disabled{{/unless}}>Resistir ({{nMarcas}})</button><button type="button" class="vb-boton vb-mini" data-action="ceder" {{#unless nMarcas}}disabled{{/unless}}>Ceder</button></div>{{/if}}
+  </div>
+  <div class="vb-dones">{{#each dones}}<article class="vb-don {{#if system.marcado}}marcado{{/if}}" data-item-id="{{id}}" draggable="true">
+    <h3><button type="button" class="vb-enlace" data-action="abrir">{{name}}</button></h3>
+    <button type="button" class="vb-marca {{#if system.marcado}}puesta{{/if}}" data-action="marcarDon" aria-pressed="{{system.marcado}}" aria-label="{{name}} marcado" data-tooltip="Marcar o borrar sin usarlo" {{#unless ../editable}}disabled{{/unless}}></button>
+    <p>{{system.texto}}</p>{{#if system.rasgo}}<p class="vb-voz">Sin «{{system.rasgo}}»</p>{{/if}}
+    {{#if ../editable}}<button type="button" class="vb-boton vb-mini" data-action="don" {{#if system.marcado}}disabled{{/if}}>{{#if system.marcado}}Marcado{{else}}Usar don{{/if}}</button>{{#if ../edicion}}<button type="button" class="vb-icono" data-action="borrar" aria-label="Eliminar {{name}}"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}
+  </article>{{else}}<p class="vb-vacio">Aquí aparecerán tus dones.</p>{{/each}}</div>
+</section>
+
+<section class="vb-avances" aria-label="Avances">{{#each avances}}<div class="{{#unless abierto}}cerrado{{/unless}}"><b>{{label}}</b>{{#each casillas}}<button type="button" class="vb-avance" data-action="avance" data-i="{{../i}}" data-q="{{q}}" aria-pressed="{{puesta}}" {{#unless ../abierto}}disabled{{/unless}}><span class="vb-casilla {{#if puesta}}puesta{{/if}}" aria-hidden="true"></span>{{label}}</button>{{/each}}</div>{{/each}}</section>
+<section class="vb-notas"><h2>Historia y notas</h2>
+  <div class="vb-dos"><label class="vb-campo"><span>Rasgo distintivo</span><input type="text" name="system.rasgo" value="{{fuente.rasgo}}" {{#unless editable}}disabled{{/unless}}></label><label class="vb-campo"><span>Suceso del pasado</span><input type="text" name="system.suceso" value="{{fuente.suceso}}" {{#unless editable}}disabled{{/unless}}></label></div>
+  <prose-mirror name="system.notas" value="{{fuente.notas}}" toggled {{#unless editable}}disabled{{/unless}}>{{{notasHTML}}}</prose-mirror></section>
+</div>

@@ -1,0 +1,6 @@
+node_modules/
+packs/
+dist/
+*.zip
+__pycache__/
+.DS_Store

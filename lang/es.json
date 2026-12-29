@@ -1,0 +1,16 @@
+{
+  "TYPES": {
+    "Actor": {
+      "vilnacido": "Vilnacido",
+      "reto": "Reto",
+      "secundario": "Personaje secundario"
+    },
+    "Item": {
+      "trasfondo": "Trasfondo",
+      "herencia": "Herencia oscura",
+      "aptitud": "Aptitud",
+      "don": "Don",
+      "recurso": "Recurso"
+    }
+  }
+}
