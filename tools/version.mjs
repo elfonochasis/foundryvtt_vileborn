@@ -9,6 +9,6 @@ const base = `https://github.com/${repo}`;
 manifiesto.version = version;
 manifiesto.url = base;
 manifiesto.manifest = `${base}/releases/latest/download/system.json`;
-manifiesto.download = `${base}/releases/download/v${version}/helveczia.zip`;
+manifiesto.download = `${base}/releases/download/v${version}/${manifiesto.id}.zip`;
 fs.writeFileSync(fichero, JSON.stringify(manifiesto, null, 2) + "\n");
 console.log(`system.json → ${version}`);
