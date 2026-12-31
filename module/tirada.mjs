@@ -3,7 +3,7 @@ import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { sobre } from "./actor.mjs";
 import { aplicarModo, modoActual, opcionesDeModo } from "./modos.mjs";
-import { aviso, boton, campo, caras, casilla, DELEGADO, delegar, esc, fichas, miPersonaje, nota, opciones, pintar, pregunta, retoActivo, tinta, tira, vilnacidos } from "./tarjetas.mjs";
+import { aviso, boton, campo, caras, casilla, DELEGADO, delegar, enCola, esc, fichas, miPersonaje, nota, opciones, pintar, pregunta, retoActivo, tinta, tira, vilnacidos } from "./tarjetas.mjs";
 import { actuar, turno } from "./turno.mjs";
 import { efectoDeReto, guardar, imponer, marcarReto } from "./reto.mjs";
 import { riesgo, usarDon } from "./dones.mjs";
@@ -25,7 +25,7 @@ export async function prueba(actor, enfoque, o = {}) {
   const s = actor.system;
   if (s.fuera) return void ui.notifications.warn(`${actor.name} está fuera de juego y no puede enfrentarse a pruebas.`);
   if (o.herencia && s.marcas >= 3) return void ui.notifications.warn("Has marcado las tres casillas de tu herencia. Cede a tu impulso para volver a explorarla.");
-  const no = R.anulados(s.estados, s.ignora), reto = o.ensueno ? null : retoActivo();
+  const no = R.anulados(s.estados, s.ignora), activo = retoActivo(), reto = o.ensueno || o.contra || activo?.system.superado ? null : activo;
   let v = { enfoque, dificultad: String(o.dificultad ?? 5), reto: reto ? "on" : null, umbral: String(o.oscura ?? 0), herencia: o.herencia ? "on" : null };
   if (!o.rapido) {
     v = await pregunta({
@@ -34,7 +34,7 @@ export async function prueba(actor, enfoque, o = {}) {
     });
     if (!v) return;
   }
-  return lanzar(actor, v, o, { reto: v.reto ? reto : null, no });
+  return lanzar(actor, v, o, { reto: v.reto && !v.duelo ? reto : null, no }); // entre vilnacidos no cuenta el reto (119)
 }
 
 function formulario(actor, enfoque, o, { reto, no }) {
@@ -63,7 +63,7 @@ function formulario(actor, enfoque, o, { reto, no }) {
 function vivo(el, actor, reto) {
   const f = el.querySelector("form") ?? el, s = actor.system;
   const pinta = () => {
-    const d = new FormData(f), k = d.get("enfoque") ?? "fuerza", contra = !!d.get("reto");
+    const d = new FormData(f), k = d.get("enfoque") ?? "fuerza", contra = !!d.get("reto") && !d.get("duelo");
     for (const x of f.querySelectorAll("[data-de]")) x.hidden = !x.dataset.de.split(" ").includes(k);
     for (const x of f.querySelectorAll("[data-sin]")) x.hidden = !!d.get("herencia") || contra && reto?.system.vilipendiado;
     for (const x of f.querySelectorAll("[data-material]")) { const l = x.closest("label"); l.hidden = !contra || reto?.system.cat.debil !== x.dataset.material; if (l.hidden) x.checked = false; }
@@ -202,7 +202,7 @@ const OPS = {
   gastar(t, d) { if (d.de) t.gastadasAyuda = (t.gastadasAyuda ?? 0) + 1; else t.gastadas++; },
   avanzar(t, d) { t.avanzado += d.n; }, efecto(t) { t.efectoHecho = true; }
 };
-const cambia = async (m, op, d = {}) => { const t = tiradaDe(m); if (OPS[op](t, d) === false) return false; await m.update({ content: await pintarTirada(t), [`flags.${ID}.t`]: t }); return true; };
+const cambia = (m, op, d = {}) => enCola(m.id, async () => { const t = tiradaDe(m); if (OPS[op](t, d) === false) return false; await m.update({ content: await pintarTirada(t), [`flags.${ID}.t`]: t }); return true; });
 DELEGADO.tirada = ({ mensaje, op, d }) => { const m = game.messages.get(mensaje); if (m?.getFlag(ID, "t") && ["lazo", "avanzar"].includes(op)) return cambia(m, op, d); };
 DELEGADO.usado = ({ mensaje, clave }) => { const m = game.messages.get(mensaje); return m && m.setFlag(ID, "usados", { ...(m.getFlag(ID, "usados") ?? {}), [String(clave).replaceAll(".", "-")]: true }); };
 const cambiar = (m, op, d) => (m.isOwner ? cambia(m, op, d) : delegar("tirada", { mensaje: m.id, op, d }));
@@ -233,7 +233,7 @@ export const ACCIONES = {
   async infligir(d) { return sobre("sufrir", fromUuidSync(d.contra), { que: d.que, motivo: "Choque" }).then(() => true); },
   async ceder(d) { await deUuid(d).ceder(); return true; },
   async resistir(d) { const a = deUuid(d); await reaccion(a, "voluntad", { tipo: "impulso", dificultad: a.system.marcasTotal, motivo: a.system.herencia?.system.impulso }); return true; },
-  async reaccionar(d, m) { const pj = quienReacciona(m); if (!pj) return void ui.notifications.warn("Selecciona la ficha del vilnacido que reacciona."); const p = m.getFlag(ID, "peticion"); return reaccion(pj, d.enfoque, { ...p, peticion: m.id }); },
+  async reaccionar(d, m) { const pj = quienReacciona(m); if (!pj) return void ui.notifications.warn("Selecciona la ficha del vilnacido que reacciona."); if (yaReacciono(m, pj)) return void ui.notifications.warn(`${pj.name} ya ha reaccionado.`); const p = m.getFlag(ID, "peticion"); return reaccion(pj, d.enfoque, { ...p, peticion: m.id }); },
   async librarse(d, m) {
     const pj = quienReacciona(m); if (!pj) return void ui.notifications.warn("Selecciona la ficha del vilnacido que reacciona.");
     const p = m.getFlag(ID, "peticion"), l = pj.system.dones.filter(x => !x.system.marcado && (x.system.libra.fisico || x.system.libra.enfoques.some(k => p.enfoques.includes(k))));
@@ -247,6 +247,7 @@ export const ACCIONES = {
   async tentar(d) { return tentar(deUuid(d)); }
 };
 const distraccion = a => a?.isOwner && !a.system.fuera ? a.system.dones.find(d => d.system.regla === "repetirOscuro" && !d.system.marcado) : null;
+const yaReacciono = (m, pj) => game.messages.some(x => { const t = x.flags?.[ID]?.t; return t?.peticion === m.id && t.actor === pj.uuid; });
 function quienReacciona(m) { const q = m.getFlag(ID, "peticion")?.quien, pj = miPersonaje(); return pj && (!q || q.includes(pj.uuid)) ? pj : q?.length === 1 && fromUuidSync(q[0])?.isOwner ? fromUuidSync(q[0]) : null; }
 /** Gasta un éxito para quitar una herida o un estado, propio o de un aliado (108), o para traer de vuelta a alguien (112). */
 export async function curar(actor, { solo = "", aliados = true, titulo = "Curar" } = {}) {
@@ -259,6 +260,7 @@ export async function curar(actor, { solo = "", aliados = true, titulo = "Curar"
   return true;
 }
 
+const enCurso = new Set();
 /** Muestra a cada uno sus botones y los conecta. */
 export function prepararMensaje(m, html) {
   if (!m.flags?.[ID]) return;
@@ -272,10 +274,10 @@ export function prepararMensaje(m, html) {
     if (ve && !ve()) { b.remove(); continue; }
     if (b.dataset.una && usados[clave]) { b.disabled = true; continue; }
     b.addEventListener("click", async ev => {
-      ev.preventDefault(); if (b.disabled) return; b.disabled = true;
+      ev.preventDefault(); const una = b.dataset.una && `${m.id}|${clave}`; if (b.disabled || enCurso.has(una)) return; b.disabled = true; if (una) enCurso.add(una);
       try { const r = await ACCIONES[accion]?.(d, m); if (b.dataset.una && r) await (m.isOwner ? DELEGADO.usado({ mensaje: m.id, clave }) : delegar("usado", { mensaje: m.id, clave })); }
       catch (err) { console.error("Vileborn |", err); ui.notifications.error(err.message); }
-      finally { b.disabled = false; }
+      finally { b.disabled = false; enCurso.delete(una); }
     });
   }
   for (const g of html.querySelectorAll(".vb-botones, .vb-picos")) if (!g.querySelector("button")) g.remove();

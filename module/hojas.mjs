@@ -23,7 +23,7 @@ const aListas = (d, base) => { for (const [k, v] of Object.entries(d ?? {})) { c
 /** La tinta de los bordes ocupa la parte visible de la hoja, aunque se desplace o cambie de tamaño. */
 export function medirMarea(app) {
   const p = app.element?.querySelector?.(".vb-pagina"); if (!p || !globalThis.ResizeObserver) return;
-  app._ojo?.disconnect(); app._ojo = new ResizeObserver(() => p.style.setProperty("--alto", `${p.clientHeight}px`)); app._ojo.observe(p);
+  app._ojo?.disconnect(); app._ojo = new ResizeObserver(() => requestAnimationFrame(() => p.style.setProperty("--alto", `${p.clientHeight}px`))); app._ojo.observe(p);
 }
 class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -76,7 +76,7 @@ export class HojaVilnacido extends HojaBase {
       compendio(ev, el) { return game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/vilnacido.hbs`, templates: [`${RUTA}/templates/parte-anillo.hbs`, `${RUTA}/templates/parte-suelo.hbs`], scrollable: [".vb-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/vilnacido.hbs`, templates: [`${RUTA}/templates/parte-anillo.hbs`, `${RUTA}/templates/parte-suelo.hbs`], scrollable: [""] } };
 
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), a = this.actor, s = a.system, edicion = this.isEditable && this._edicion, no = R.anulados(s.estados, s.ignora), k = s.herencia?.system.clave ?? "";
@@ -92,7 +92,7 @@ export class HojaVilnacido extends HojaBase {
       heridas: [1, 2, 3].map(i => ({ n: i, i: i - 1, puesta: s.heridas.value >= i, texto: s.heridas.textos[i - 1] ?? "" })),
       motivos: [["aspiracion", "Aspiración", "Quita una herida"], ["deber", "Deber", "Quita un estado"]].map(([q, label, nota]) => ({ q, label, nota, ...s[q] })), sinMotivos: a.puedeMotivarse(),
       lazos: s.lazos.map((l, i) => ({ ...l, i, usado: l.usos >= s.usosLazo, medio: s.usosLazo > 1 && l.usos === 1 })), sinLazos: no.has("lazos") ? "La ira te impide usar tus lazos" : s.bloquea.has("lazos") ? "Un don te impide usar tus lazos" : "",
-      dones: orden(s.dones), recursos: orden(a.items.filter(i => i.type === "recurso")), aptitud: s.aptitud, aptitudActiva: this.isEditable && !!s.aptitud && (s.aptitud.system.sesion || !!s.aptitud.system.exito.enfoque || !!s.aptitud.system.tirada.par), trasfondo: s.trasfondo, herencia: s.herencia, marcas: [1, 2, 3].map(i => ({ n: i, puesta: s.marcas >= i })),
+      dones: orden(s.dones), recursos: orden(a.items.filter(i => i.type === "recurso")), aptitud: s.aptitud, punto: /[!?.]$/.test(s.aptitud?.name ?? "") ? "" : ".", aptitudActiva: this.isEditable && !!s.aptitud && (s.aptitud.system.sesion || !!s.aptitud.system.exito.enfoque || !!s.aptitud.system.tirada.par), trasfondo: s.trasfondo, herencia: s.herencia, marcas: [1, 2, 3].map(i => ({ n: i, puesta: s.marcas >= i })),
       fuerza: s.marcas ? `Oscuridad ${R.nombreUmbral(fuerza).toLowerCase()}, ${fuerza}+` : "Sin marcas", impulsoTexto: s.herencia?.system.marcas[Math.min(4, n)] ?? "", nMarcas: n,
       efectos: s.efectos.map((e, i) => ({ ...e, i, texto: textoEfecto(e), dados: e.tipo === "tentaculos" })), activos: s.mods.filter(m => m.dura === "marca").map(m => ({ origen: m.origen, texto: textoEfecto(m) })),
       avances: s.avances.map((x, i) => ({ i, label: rapida ? `Avance ${i + 1}` : C.ACTOS[i], abierto: rapida || i < ya, casillas: Object.entries(C.MEJORAS).map(([q, label]) => ({ q, label, puesta: x[q] })) })),
@@ -173,7 +173,7 @@ export class HojaReto extends HojaBase {
       quitarFila(ev, el) { const g = el.dataset.g, l = this.actor.toObject().system[g]; l.splice(el.dataset.i, 1); return this.actor.update({ [`system.${g}`]: l }); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/reto.hbs`, scrollable: [".vb-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/reto.hbs`, scrollable: [""] } };
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), a = this.actor, s = a.system, rojas = new Set(s.detonantes.map(d => d.casilla)), et = (l, g) => l.map((x, i) => ({ ...x, i, g, resumen: x.acciones.map(resumen).filter(Boolean).join(" "), hay: x.acciones.length > 0 && x.acciones.some(q => q.tipo) }));
     return Object.assign(ctx, {
@@ -186,7 +186,7 @@ export class HojaReto extends HojaBase {
 }
 export class HojaSecundario extends HojaBase {
   static DEFAULT_OPTIONS = { classes: ["vb-secundario"], position: { width: 520, height: 600 } };
-  static PARTS = { hoja: { template: `${RUTA}/templates/secundario.hbs`, scrollable: [".vb-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/secundario.hbs`, scrollable: [""] } };
   async _prepareContext(o) { const ctx = await super._prepareContext(o), a = this.actor; return Object.assign(ctx, { actor: a, s: a.system, fuente: a._source.system, editable: this.isEditable, edicion: this.isEditable && this._edicion, notasHTML: await enriquecer(a, a.system.notas) }); }
 }
 
@@ -199,7 +199,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       quitarMod(ev, el) { const l = this.document.toObject().system.mods; l.splice(el.dataset.i, 1); return this.document.update({ "system.mods": l }); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [".vb-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
   async _onRender(ctx, o) { await super._onRender(ctx, o); medirMarea(this); }
   /** Las listas de palabras se escriben separadas por comas. */
   _processFormData(ev, form, datos) {

@@ -86,7 +86,7 @@ Object.assign(globalThis, {
   canvas: { tokens: { controlled: [] }, grid: { measurePath: ([a, b]) => ({ distance: Math.hypot(a.x - b.x, a.y - b.y) }) } },
   ui: { notifications: { warn: t => { sim.avisos.push(t); }, info: t => { sim.avisos.push(t); }, error: t => { sim.avisos.push(t); } } },
   CONFIG: { Actor: { dataModels: {} }, Item: { dataModels: {} }, Dice: { rollModes: { publicroll: "Pública", gmroll: "Privada para el DJ", blindroll: "Oculta para el DJ", selfroll: "Solo para mí" } }, sounds: {} },
-  game: { user: director, combat: null, actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n: { localize: x => x }, users: { activeGM: director }, settings: { get: (a, k) => (k === "rollMode" ? "publicroll" : clon(ajustes.get(k))), set: async (a, k, v) => ajustes.set(k, v) } },
+  game: { user: director, combat: null, actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n: { localize: x => x }, users: { activeGM: director }, settings: { get: (a, k) => (k === "rollMode" ? "publicroll" : clon(ajustes.get(k))), set: async (a, k, v) => { await new Promise(r => setTimeout(r, 1)); ajustes.set(k, v); } } },
   foundry: {
     abstract: { TypeDataModel }, data: { fields: { NumberField: Numero, StringField: Texto, BooleanField: Campo, HTMLField: Texto, SchemaField: Esquema, ArrayField: Lista, ObjectField: Objeto } },
     utils: { getProperty: get, debounce: f => f, deepClone: clon, mergeObject: mezclar, escapeHTML: s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) },

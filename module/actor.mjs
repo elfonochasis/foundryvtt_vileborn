@@ -1,6 +1,6 @@
 /** Actores: heridas, estados, impulso, marcas y finales de escena, sesión y acto. */
 import * as C from "./config.mjs";
-import { aviso, caras, DELEGADO, delegar, tira, vilnacidos } from "./tarjetas.mjs";
+import { aviso, caras, DELEGADO, delegar, enCola, tira, vilnacidos } from "./tarjetas.mjs";
 const { ID } = C;
 
 export class VBActor extends Actor {
@@ -17,8 +17,9 @@ export class VBActor extends Actor {
    * Sufre un estado o una herida (110-111). Devuelve lo que ha pasado de verdad.
    * El segundo estado igual se vuelve herida; la cuarta herida deja fuera de juego.
    */
-  async sufrir(que, { motivo = "", avisa = true } = {}) {
-    const s = this.system, lineas = [], botones = []; let sufrido = que;
+  sufrir(que, o) { return enCola(this.uuid, () => this.#sufrir(que, o)); }
+  async #sufrir(que, { motivo = "", avisa = true } = {}) {
+    const s = this.system, lineas = [], botones = []; let sufrido = que, cae = false;
     if (que in C.ESTADOS) {
       const l = C.ESTADOS[que].label.toLowerCase(), firme = this.items.find(i => i.type === "aptitud" && i.system.resiste === que);
       if (s.inmune.has(que)) return this.#cuenta([`Es inmune: no sufre ${l}.`], motivo, avisa);
@@ -44,10 +45,12 @@ export class VBActor extends Actor {
         lineas.push(n === 4 ? "Sufre su cuarta herida y queda fuera de juego." : `Sufre una herida (${n} de 3).`);
         const segunda = n === 4 && s.dones.find(d => d.system.regla === "segunda" && !d.system.marcado);
         if (segunda) botones.push({ accion: "don", texto: segunda.name, icono: "fa-hourglass-half", para: "dueno", una: true, uuid: this.uuid, don: segunda.id });
-        if (n === 4) await this.#todosFuera();
+        cae = n === 4;
       }
     }
-    return this.#cuenta(lineas, motivo, avisa, botones);
+    await this.#cuenta(lineas, motivo, avisa, botones);
+    if (cae) await this.#todosFuera();
+    return lineas;
   }
   async #cuenta(lineas, motivo, avisa, botones = []) { if (avisa) await aviso(this, motivo || "Consecuencias", lineas, { botones }); return lineas; }
   /** Todo el grupo fuera de juego: peligro de muerte (113). */
@@ -121,8 +124,8 @@ Object.assign(DELEGADO, { herida: con(a => a.curarHerida()), estado: con((a, d) 
 export const sobre = (que, a, d = {}) => (a.isOwner ? DELEGADO[que]({ uuid: a.uuid, ...d }) : delegar(que, { uuid: a.uuid, ...d }));
 
 /** Al vincular dos vilnacidos, cada uno anota al otro con un lazo de 4 (134). */
-export async function completarLazos(actor) {
+export async function completarLazos(actor, avisa = true) {
   const l = actor.toObject().system.lazos, otros = vilnacidos().filter(a => a !== actor && !l.some(x => x.uuid === a.uuid || !x.uuid && x.nombre === a.name));
-  if (!otros.length) return ui.notifications.info("Ya tienes un lazo con todos los vilnacidos.");
+  if (!otros.length) return void (avisa && ui.notifications.info(l.length ? "Ya tienes un lazo con todos los vilnacidos." : "Aún no hay otros vilnacidos."));
   return actor.update({ "system.lazos": [...l, ...otros.map(a => ({ uuid: a.uuid, nombre: a.name, valor: 4, usos: 0 }))] });
 }

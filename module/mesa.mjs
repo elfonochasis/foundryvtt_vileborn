@@ -1,7 +1,7 @@
 /** Mesa de la Oscuridad (solo director) y ventana de turnos (para todos). */
 import * as C from "./config.mjs";
 import { acto, pedirReaccion, tentar } from "./tirada.mjs";
-import { elegirComplicacion, guardar, marcarReto } from "./reto.mjs";
+import { elegirComplicacion, guardar, marcarReto, soltar } from "./reto.mjs";
 import { actuar, iniciar, siguiente, terminar, turno } from "./turno.mjs";
 import { aviso, campo, casilla, confirma, elegirVilnacido, fichas, miPersonaje, opciones, pregunta, retoActivo, tira, vilnacidos } from "./tarjetas.mjs";
 const { ID, RUTA } = C, { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -22,12 +22,12 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
       escena() { return finEscena(); }, sesion() { return finSesion(); }, mision() { return nuevaMision(); },
       turnos() { return turno().activo ? terminar() : iniciar(); }, turno() { return siguiente(); },
       progreso(ev, el) { return marcarReto(retoActivo(), Number(el.dataset.n)); },
-      async usarReserva(ev, el) { const l = [...game.settings.get(ID, "reserva")], x = l[el.dataset.i], a = vilnacidos().find(v => v.name === x.contra) ?? await elegirVilnacido(x.de); if (a && await elegirComplicacion(a, x.de)) { l.splice(el.dataset.i, 1); return pon("reserva", l); } },
-      quitarReserva(ev, el) { const l = [...game.settings.get(ID, "reserva")]; l.splice(el.dataset.i, 1); return pon("reserva", l); },
+      async usarReserva(ev, el) { const x = game.settings.get(ID, "reserva")[el.dataset.i], a = vilnacidos().find(v => v.name === x.contra) ?? await elegirVilnacido(x.de); if (a && await elegirComplicacion(a, x.de)) return soltar(x); },
+      quitarReserva(ev, el) { return soltar(game.settings.get(ID, "reserva")[el.dataset.i]); },
       destino() { return guardar("Destino escrito"); }, compendio(ev, el) { return game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/mesa.hbs`, scrollable: [".vb-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/mesa.hbs`, scrollable: [""] } };
   async _prepareContext() {
     const n = acto(), r = retoActivo(), t = turno();
     return {

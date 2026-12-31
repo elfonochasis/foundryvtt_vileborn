@@ -1,6 +1,6 @@
 /** Retos: progreso, detonantes, efectos y complicaciones. Todo lo ejecuta la Oscuridad. */
 import * as C from "./config.mjs";
-import { aviso, elegirVilnacido, fichas, pregunta, vilnacidos } from "./tarjetas.mjs";
+import { aviso, elegirVilnacido, enCola, fichas, pregunta, vilnacidos } from "./tarjetas.mjs";
 const { ID } = C;
 const T = () => import("./tirada.mjs");
 
@@ -58,8 +58,10 @@ export async function elegirComplicacion(actor, titulo) {
   return v ? imponer(actor, v.q, { nota: titulo }) : false;
 }
 /** Complicaciones que la Oscuridad guarda para después (237, 239, 240). */
-export async function guardar(de, contra = "") {
+export const guardar = (de, contra = "") => enCola("reserva", async () => {
   const l = game.settings.get(ID, "reserva");
   if (de === "Destino escrito" && l.filter(x => x.de === de).length >= 3) return void ui.notifications.warn("Ya hay 3 complicaciones guardadas, el máximo de Destino escrito.");
   await game.settings.set(ID, "reserva", [...l, { de, contra }]); ui.notifications.info("Complicación guardada en la mesa de la Oscuridad."); return true;
-}
+});
+/** Quita de la reserva una complicación ya usada o descartada. */
+export const soltar = x => enCola("reserva", () => { const l = [...game.settings.get(ID, "reserva")], i = l.findIndex(y => y.de === x?.de && y.contra === x.contra); if (i >= 0) { l.splice(i, 1); return game.settings.set(ID, "reserva", l); } });

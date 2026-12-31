@@ -104,3 +104,18 @@ test("creación guiada", async () => {
   const z = new B.Creacion(new B.VBActor({ name: "Nuevo", type: "vilnacido" })); await z.azarTodo(); assert.deepEqual(z.faltan, []);
 });
 test("mesa y turnos se pintan", async () => { limpia(); pj("Ana", [de("Cantasangre")]); await ajuste("reserva", [{ de: "Destino escrito", contra: "" }]); assert.doesNotMatch(pintar("templates/mesa.hbs", await new B.Mesa()._prepareContext()), /undefined/); assert.doesNotMatch(pintar("templates/turnos.hbs", await new B.Turnos()._prepareContext()), /undefined/); await ajuste("reserva", []); });
+test("dos cambios a la vez no se pisan", async () => {
+  limpia(); const a = pj("Ana"), b = pj("Blas"); await ajuste("reserva", []);
+  await B.iniciar(); await Promise.all([B.actuar(a), B.actuar(b)]); assert.equal(B.turno().hechos.length, 2); await B.terminar();
+  await Promise.all([B.guardar("uno"), B.guardar("dos")]); assert.equal(game.settings.get("vileborn", "reserva").length, 2);
+  await Promise.all([B.soltar({ de: "uno", contra: "" }), B.guardar("tres")]); assert.deepEqual(game.settings.get("vileborn", "reserva").map(x => x.de), ["dos", "tres"]); await ajuste("reserva", []);
+  await Promise.all([a.sufrir("herida"), a.sufrir("herida")]); assert.equal(a.system.heridas.value, 2);
+});
+test("cada vilnacido reacciona una vez a cada petición", async () => {
+  limpia(); const a = pj("Ana"); game.user = jugador; jugador.character = a; await B.pedirReaccion({ enfoques: ["voluntad"], dificultad: 7, que: ["ira"] }); const p = M();
+  sim.dados.push(2); await pulsar(B, p, "reaccionar"); const n = game.messages.size; await pulsar(B, p, "reaccionar"); assert.equal(game.messages.size, n); assert.match(sim.avisos.at(-1), /ya ha reaccionado/);
+});
+test("un reto superado ya no estorba y la Oscuridad firma sus avisos", async () => {
+  limpia(); const a = pj("Ana"), r = new B.VBActor(de("Bruja")); await ajuste("retoActivo", r.uuid); await B.marcarReto(r, 11); sim.dados.push(6); await B.prueba(a, "voluntad", rapido); assert.equal(t(M()).dificultad, 5); assert.equal(t(M()).oscuro, null); await ajuste("retoActivo", "");
+  await B.aviso(null, "Prueba", "x"); assert.equal(M().speaker?.alias ?? M()._source.speaker.alias, "La Oscuridad");
+});

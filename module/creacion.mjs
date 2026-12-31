@@ -24,7 +24,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
       azar(ev, el) { return this.azar(el.dataset.q); }, todo() { return this.azarTodo(); }, terminar() { return this.terminar(); }
     }
   };
-  static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [".vb-pagina"] } };
+  static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [""] } };
 
   elige(q, v) {
     const e = this.e, cambia = e[q] !== v; e[q] = ["aptitud", "don"].includes(q) ? Number(v) : v;
@@ -62,7 +62,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   async _onRender(ctx, o) {
     await super._onRender?.(ctx, o); medirMarea(this);
-    this.element.querySelectorAll("[data-e]").forEach(i => i.addEventListener("change", ev => { ev.stopPropagation(); this.e[i.dataset.e] = i.value.trim(); this.render(); }));
+    this.element.querySelectorAll("[data-e]").forEach(i => i.addEventListener("change", ev => { ev.stopPropagation(); this.e[i.dataset.e] = i.value.trim(); setTimeout(() => this.rendered && this.render(), 250); })); // la espera deja terminar el clic que ha quitado el foco
   }
   datos() {
     const e = this.e, r = retratoDe("vilnacido", e.herencia);
@@ -76,7 +76,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     const { actor: d, items } = this.datos(), a = this.actor, viejos = a.items.filter(i => i.type !== "recurso").map(i => i.id);
     if (viejos.length) await a.deleteEmbeddedDocuments("Item", viejos);
     await a.createEmbeddedDocuments("Item", items); await a.update(d);
-    if (!a.system.lazos.length) await completarLazos(a);
+    if (!a.system.lazos.length) await completarLazos(a, false);
     await this.close(); return a.sheet.render({ force: true });
   }
 }

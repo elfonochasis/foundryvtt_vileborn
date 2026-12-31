@@ -6,7 +6,11 @@ export const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 export const pintar = (plantilla, datos) => foundry.applications.handlebars.renderTemplate(`${RUTA}/templates/${plantilla}.hbs`, datos);
 export const tira = async formula => new Roll(String(formula)).evaluate();
 export const caras = r => r.dice.flatMap(d => d.results.map(x => x.result));
-export const hablante = actor => ChatMessage.getSpeaker(actor ? { actor } : {});
+/** Sin actor habla la Oscuridad, no el token que tenga seleccionado. */
+export const hablante = actor => (actor ? ChatMessage.getSpeaker({ actor }) : { alias: "La Oscuridad" });
+/** Pone en fila los cambios sobre un mismo dato: dos a la vez se pisarían. */
+const colas = new Map();
+export function enCola(clave, f) { const p = (colas.get(clave) ?? Promise.resolve()).catch(() => {}).then(f); colas.set(clave, p); return p; }
 /** Un botón: {accion, icono, texto, para: "dueno"|"dj"|"", una, ...datos}. */
 export const boton = ({ accion, icono, texto, para = "", una = false, ...datos }) => ({ accion, icono, texto, para, una, datos: JSON.stringify(datos) });
 export const tinta = actor => actor?.system?.herencia?.system.clave ?? actor?.system?.cat?.marco ?? "";
@@ -54,7 +58,7 @@ export async function elegirVilnacido(titulo, { lista = vilnacidos(), texto = ""
 /* Lo que un jugador no puede tocar lo hace el cliente de la Oscuridad. */
 export const DELEGADO = {};
 export async function delegar(que, datos) {
-  if (game.user.isGM) return DELEGADO[que](datos);
+  if (game.user === game.users.activeGM) return DELEGADO[que](datos);
   if (!game.users.activeGM) return void ui.notifications.warn("Hace falta que la Oscuridad esté conectada.");
   game.socket.emit(`system.${ID}`, { que, datos }); return true;
 }
