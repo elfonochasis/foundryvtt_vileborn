@@ -42,7 +42,9 @@ export const fichas = (name, o, sel, { tipo = "radio", clase = "" } = {}) => `<d
 export async function pregunta({ titulo, contenido, ok = "Aceptar", icono = "fa-solid fa-check", ancho = 460, render, tinta: t = "", botones }) {
   const datos = b => Object.fromEntries([...new FormData(b.form)].reduce((m, [k, x]) => m.set(k, m.has(k) ? [].concat(m.get(k), x) : x), new Map()));
   const v = await foundry.applications.api.DialogV2.wait({
-    window: { title: titulo }, classes: [ID, "vb-dialogo", ...(t ? [`vb-${t}`] : [])], position: { width: ancho }, rejectClose: false, content: contenido, render: (ev, d) => render?.(d.element ?? d),
+    window: { title: titulo }, classes: [ID, "vb-dialogo", ...(t ? [`vb-${t}`] : [])], position: { width: ancho }, rejectClose: false, content: contenido,
+    // Al desplegar un apartado, la ventana se recoloca para no salirse de la pantalla.
+    render: (ev, d) => { const el = d.element ?? d; el.querySelectorAll?.("details").forEach(x => x.addEventListener("toggle", () => d.setPosition?.({ height: "auto" }))); render?.(el); },
     buttons: (botones ?? [{ action: "ok", label: ok, icon: icono, default: true }]).map(b => ({ ...b, callback: (ev, el) => ({ ...datos(el), boton: b.action }) }))
   });
   return v && typeof v === "object" ? v : null;
