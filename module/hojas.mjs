@@ -8,6 +8,7 @@ import { cambio, efectoDeReto, marcarReto, regenerar, reiniciar } from "./reto.m
 import { Creacion } from "./creacion.mjs";
 import { aviso, confirma, esc, fichas, pregunta, tinta, tira } from "./tarjetas.mjs";
 import { figura, figuraReto, retratoDe } from "./laminas.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const { ID, RUTA } = C;
 const { HandlebarsApplicationMixin } = foundry.applications.api, { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -31,7 +32,7 @@ class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
     actions: {
       elegirImagen, editar() { this._edicion = !this._edicion; return this.render(); },
       abrir(ev, el) { return this.item(el)?.sheet.render({ force: true }); },
-      async borrar(ev, el) { const i = this.item(el); if (i && (ev.shiftKey || await confirma(`Eliminar ${C.TIPOS_ITEM[i.type].toLowerCase()}`, `¿Eliminar «${esc(i.name)}» de ${esc(this.document.name)}?`))) return i.delete(); }
+      async borrar(ev, el) { const i = this.item(el); if (i && (ev.shiftKey || await confirma(tr("vileborn.UI.EliminarP", { p: C.TIPOS_ITEM[i.type].toLowerCase() }), tr("vileborn.UI.EliminarNameDeName2", { name: esc(i.name), name2: esc(this.document.name) })))) return i.delete(); }
     }
   };
   _edicion = false;
@@ -63,16 +64,16 @@ export class HojaVilnacido extends HojaBase {
       aptitud(ev, el) { return usarAptitud(this.actor, this.item(el)); },
       reponer(ev, el) { const i = this.item(el); return i.update({ "system.usada": !i.system.usada }); },
       recurso(ev, el) { return usarRecurso(this.actor, this.item(el)); },
-      tentar() { return tentar(this.actor); }, async ceder() { if (await confirma("Ceder al impulso", "Borras las marcas de la herencia y los dones, y narras cómo pierdes el control.")) return this.actor.ceder(); },
+      tentar() { return tentar(this.actor); }, async ceder() { if (await confirma(tr("vileborn.UI.CederAlImpulso"), tr("vileborn.UI.BorrasLasMarcasDeLaHerencia"))) return this.actor.ceder(); },
       ensueno() { return usarEnsueno(this.actor); }, fabricar() { return fabricarEnsueno(this.actor); },
       async dosis(ev, el) { return this.actor.update({ "system.ensueno": Math.max(0, this.actor.system.ensueno + Number(el.dataset.n)) }); },
-      curar() { return curar(this.actor, { titulo: "Curar" }); },
+      curar() { return curar(this.actor, { titulo: tr("vileborn.UI.Curar") }); },
       quitarEfecto(ev, el) { return this.actor.quitarEfecto(Number(el.dataset.i)); },
-      async tentaculos() { const r = await tira("2d8"); return aviso(this.actor, "Tentáculos de oscuridad", `Actúan con 2d8: ${r.dice[0].results.map(x => x.result).join(" y ")}.`, { rolls: [r], oscura: true }); },
+      async tentaculos() { const r = await tira("2d8"); return aviso(this.actor, tr("vileborn.UI.TentaculosDeOscuridad"), tr("vileborn.UI.ActuanCon2d8P", { p: r.dice[0].results.map(x => x.result).join(" y ") }), { rolls: [r], oscura: true }); },
       lazos() { return completarLazos(this.actor); },
       lazo(ev, el) { const l = this.actor.toObject().system.lazos, x = l[el.dataset.i], q = el.dataset.que; if (q === "quitar") l.splice(el.dataset.i, 1); else if (q === "usos") x.usos = x.usos >= this.actor.system.usosLazo ? 0 : x.usos + 1; else x.valor = Math.max(0, Math.min(10, x.valor + Number(q))); return this.actor.update({ "system.lazos": l }); },
       avance: HojaVilnacido.#avance, rasgo: HojaVilnacido.#rasgo, quitarRasgo(ev, el) { const l = [...this.actor.system[el.dataset.g]]; l.splice(el.dataset.i, 1); return this.actor.update({ [`system.${el.dataset.g}`]: l }); },
-      async nuevo(ev, el) { const [i] = await this.actor.createEmbeddedDocuments("Item", [{ name: `${C.TIPOS_ITEM[el.dataset.tipo]} sin nombre`, type: el.dataset.tipo }]); return i.sheet.render({ force: true }); },
+      async nuevo(ev, el) { const [i] = await this.actor.createEmbeddedDocuments("Item", [{ name: tr("vileborn.UI.TipoSinNombre", { tipo: C.TIPOS_ITEM[el.dataset.tipo] }), type: el.dataset.tipo }]); return i.sheet.render({ force: true }); },
       compendio(ev, el) { return game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }); }
     }
   };
@@ -90,12 +91,12 @@ export class HojaVilnacido extends HojaBase {
       personalidad: rasgos("personalidad"), entrenamiento: rasgos("entrenamiento"),
       estados: Object.entries(C.ESTADOS).map(([q, e]) => ({ k: q, label: e.label, nota: e.nota, puesto: s.estados.has(q), ignora: s.ignora.has(q) })),
       heridas: [1, 2, 3].map(i => ({ n: i, i: i - 1, puesta: s.heridas.value >= i, texto: s.heridas.textos[i - 1] ?? "" })),
-      motivos: [["aspiracion", "Aspiración", "Quita una herida"], ["deber", "Deber", "Quita un estado"]].map(([q, label, nota]) => ({ q, label, nota, ...s[q] })), sinMotivos: a.puedeMotivarse(),
-      lazos: s.lazos.map((l, i) => ({ ...l, i, usado: l.usos >= s.usosLazo, medio: s.usosLazo > 1 && l.usos === 1 })), sinLazos: no.has("lazos") ? "La ira te impide usar tus lazos" : s.bloquea.has("lazos") ? "Un don te impide usar tus lazos" : "",
+      motivos: [["aspiracion", tr("vileborn.UI.Aspiracion"), tr("vileborn.UI.QuitaUnaHerida")], ["deber", "Deber", tr("vileborn.UI.QuitaUnEstado")]].map(([q, label, nota]) => ({ q, label, nota, ...s[q] })), sinMotivos: a.puedeMotivarse(),
+      lazos: s.lazos.map((l, i) => ({ ...l, i, usado: l.usos >= s.usosLazo, medio: s.usosLazo > 1 && l.usos === 1 })), sinLazos: no.has("lazos") ? tr("vileborn.UI.LaIraTeImpideUsarTus") : s.bloquea.has("lazos") ? tr("vileborn.UI.UnDonTeImpideUsarTus2") : "",
       dones: orden(s.dones), recursos: orden(a.items.filter(i => i.type === "recurso")), aptitud: s.aptitud, punto: /[!?.]$/.test(s.aptitud?.name ?? "") ? "" : ".", aptitudActiva: this.isEditable && !!s.aptitud && (s.aptitud.system.sesion || !!s.aptitud.system.exito.enfoque || !!s.aptitud.system.tirada.par), trasfondo: s.trasfondo, herencia: s.herencia, marcas: [1, 2, 3].map(i => ({ n: i, puesta: s.marcas >= i })),
-      fuerza: s.marcas ? `Oscuridad ${R.nombreUmbral(fuerza).toLowerCase()}, ${fuerza}+` : "Sin marcas", impulsoTexto: s.herencia?.system.marcas[Math.min(4, n)] ?? "", nMarcas: n,
+      fuerza: s.marcas ? tr("vileborn.UI.OscuridadPFuerza", { p: R.nombreUmbral(fuerza).toLowerCase(), fuerza }) : tr("vileborn.UI.SinMarcas"), impulsoTexto: s.herencia?.system.marcas[Math.min(4, n)] ?? "", nMarcas: n,
       efectos: s.efectos.map((e, i) => ({ ...e, i, texto: textoEfecto(e), dados: e.tipo === "tentaculos" })), activos: s.mods.filter(m => m.dura === "marca").map(m => ({ origen: m.origen, texto: textoEfecto(m) })),
-      avances: s.avances.map((x, i) => ({ i, label: rapida ? `Avance ${i + 1}` : C.ACTOS[i], abierto: rapida || i < ya, casillas: Object.entries(C.MEJORAS).map(([q, label]) => ({ q, label, puesta: x[q] })) })),
+      avances: s.avances.map((x, i) => ({ i, label: rapida ? tr("vileborn.UI.AvanceP", { p: i + 1 }) : C.ACTOS[i], abierto: rapida || i < ya, casillas: Object.entries(C.MEJORAS).map(([q, label]) => ({ q, label, puesta: x[q] })) })),
       riesgo: ya, notasHTML: await enriquecer(a, s.notas)
     });
   }
@@ -122,11 +123,11 @@ export class HojaVilnacido extends HojaBase {
     const cambios = {}; let texto = "";
     if (q === "enfoque") {
       const libres = Object.fromEntries(Object.entries(C.ENFOQUES).filter(([k]) => s.enfoques[k] < 10).map(([k, e]) => [k, `${e.label}: d${s.enfoques[k]} a d${s.enfoques[k] + 2}`]));
-      if (!Object.keys(libres).length) return void ui.notifications.info("Todos tus enfoques están en d10.");
-      const v = await pregunta({ titulo: "Mejorar un enfoque", ok: "Mejorar", tinta: tinta(a), contenido: fichas("k", libres, Object.keys(libres)[0], { clase: "vb-largas" }) }); if (!v) return;
+      if (!Object.keys(libres).length) return void ui.notifications.info(tr("vileborn.UI.TodosTusEnfoquesEstanEnD10"));
+      const v = await pregunta({ titulo: tr("vileborn.UI.MejorarUnEnfoque"), ok: "Mejorar", tinta: tinta(a), contenido: fichas("k", libres, Object.keys(libres)[0], { clase: "vb-largas" }) }); if (!v) return;
       cambios[`system.enfoques.${v.k}`] = R.tamano(s.enfoques[v.k], 1); texto = `${C.ENFOQUES[v.k].label} pasa a d${cambios[`system.enfoques.${v.k}`]}.`;
     } else if (q === "don") {
-      const n = await elegirDon(a); if (n === null) return; const d = itemDon(s.herencia.system.clave, n); await a.createEmbeddedDocuments("Item", [d]); texto = `Despierta un don: ${d.name}.`;
+      const n = await elegirDon(a); if (n === null) return; const d = itemDon(s.herencia.system.clave, n); await a.createEmbeddedDocuments("Item", [d]); texto = tr("vileborn.UI.DespiertaUnDonName", { name: d.name });
     } else {
       const t = await pedirRasgo(q, [...new Set([...(s.trasfondo?.system[q] ?? []), ...(s.herencia?.system[q] ?? [])])].filter(x => !s[q].includes(x)), "", tinta(a)); if (!t) return;
       cambios[`system.${q}`] = [...s[q], t]; texto = `${C.MEJORAS[q]}: ${t}.`;
@@ -134,17 +135,17 @@ export class HojaVilnacido extends HojaBase {
     l[i][q] = true; await a.update({ ...cambios, "system.avances": l }); return aviso(a, "Crece", texto, { pag: [188, 196, 204][i] });
   }
 }
-const textoEfecto = m => { const e = C.ENFOQUES[m.que]?.label.toLowerCase() ?? "todas las pruebas", st = C.ESTADOS[m.que]?.label.toLowerCase(); return `${{ bono: `${R.signo(m.valor)} en ${e}`, ventaja: `Ventaja en ${e}`, desventaja: `Desventaja en ${e}`, reaccion: `${R.signo(m.valor)} al reaccionar con ${e}`, tamano: `Mejora ${e}`, ignora: `Ignora ${st}`, inmune: `Inmune a ${st}`, bloquea: `Sin ${m.que}`, absorbe: `Ignora ${m.valor} ${m.valor === 1 ? "herida" : "heridas"}`, alivio: `Al acabar, se va ${st}`, resaca: `Al acabar, sufre ${st}`, tentaculos: "Actúan con 2d8" }[m.tipo] ?? m.tipo}${m.cond ? ` (${m.cond.toLowerCase()})` : ""}`; };
+const textoEfecto = m => { const e = C.ENFOQUES[m.que]?.label.toLowerCase() ?? tr("vileborn.UI.TodasLasPruebas"), st = C.ESTADOS[m.que]?.label.toLowerCase(); return `${{ bono: tr("vileborn.UI.ValorEnE", { valor: R.signo(m.valor), e }), ventaja: tr("vileborn.UI.VentajaEnE", { e }), desventaja: tr("vileborn.UI.DesventajaEnE", { e }), reaccion: tr("vileborn.UI.ValorAlReaccionarConE", { valor: R.signo(m.valor), e }), tamano: tr("vileborn.UI.MejoraE", { e }), ignora: tr("vileborn.UI.IgnoraSt", { st }), inmune: tr("vileborn.UI.InmuneASt", { st }), bloquea: tr("vileborn.UI.SinQue", { que: m.que }), absorbe: tr("vileborn.UI.IgnoraValorP", { valor: m.valor, p: m.valor === 1 ? tr("vileborn.UI.Herida2") : tr("vileborn.UI.Heridas2") }), alivio: tr("vileborn.UI.AlAcabarSeVaSt", { st }), resaca: tr("vileborn.UI.AlAcabarSufreSt", { st }), tentaculos: tr("vileborn.UI.ActuanCon2d8") }[m.tipo] ?? m.tipo}${m.cond ? ` (${m.cond.toLowerCase()})` : ""}`; };
 /** Una acción de un reto en una frase. */
-const resumen = x => { const q = x.que.filter(t => t !== "texto").map(etiqueta).join(x.elige ? " o " : " y "), quien = { todos: "Todos", actor: "Quien actúa", uno: "Un vilnacido" }[x.quien]; return x.tipo === "reaccion" ? `${quien}: reacción de ${x.enfoques.map(k => C.ENFOQUES[k].label.toLowerCase()).join(" o ")} (${x.dificultad})${q ? ` o ${q}` : ""}.` : x.tipo === "sufre" ? `${quien}: ${q}.` : ""; };
+const resumen = x => { const q = x.que.filter(t => t !== "texto").map(etiqueta).join(x.elige ? " o " : " y "), quien = { todos: tr("vileborn.UI.Todos"), actor: tr("vileborn.UI.QuienActua"), uno: tr("vileborn.UI.UnVilnacido") }[x.quien]; return x.tipo === "reaccion" ? tr("vileborn.UI.QuienReaccionDePDificultadP2", { quien, p: x.enfoques.map(k => C.ENFOQUES[k].label.toLowerCase()).join(" o "), dificultad: x.dificultad, p2: q ? ` o ${q}` : "" }) : x.tipo === "sufre" ? `${quien}: ${q}.` : ""; };
 export async function pedirRasgo(g, ideas, valor = "", t = "") {
-  const v = await pregunta({ titulo: g === "personalidad" ? "Rasgo de personalidad" : "Rasgo de entrenamiento", ok: "Guardar", tinta: t, contenido: `<p>${g === "personalidad" ? "Un adjetivo que refleje quién eres." : "Un verbo o sustantivo que refleje lo que sabes hacer."} Que sea claro y concreto.</p><label class="vb-campo"><span>Rasgo</span><input type="text" name="t" value="${esc(valor)}" autofocus></label>${ideas.length ? `<div class="vb-fichas vb-ideas">${ideas.map(i => `<button type="button" data-idea="${esc(i)}">${esc(i)}</button>`).join("")}</div>` : ""}`, render: el => el.querySelectorAll("[data-idea]").forEach(b => b.addEventListener("click", () => { el.querySelector("[name=t]").value = b.dataset.idea; })) });
+  const v = await pregunta({ titulo: g === "personalidad" ? tr("vileborn.UI.RasgoDePersonalidad") : tr("vileborn.UI.RasgoDeEntrenamiento"), ok: "Guardar", tinta: t, contenido: `<p>${tr("vileborn.UI.PQueSeaClaroYConcreto", { p: g === "personalidad" ? tr("vileborn.UI.UnAdjetivoQueReflejeQuienEres") : tr("vileborn.UI.UnVerboOSustantivoQueRefleje") })}</p><label class="vb-campo"><span>${tr("vileborn.UI.Rasgo")}</span><input type="text" name="t" value="${esc(valor)}" autofocus></label>${ideas.length ? `<div class="vb-fichas vb-ideas">${ideas.map(i => `<button type="button" data-idea="${esc(i)}">${esc(i)}</button>`).join("")}</div>` : ""}`, render: el => el.querySelectorAll("[data-idea]").forEach(b => b.addEventListener("click", () => { el.querySelector("[name=t]").value = b.dataset.idea; })) });
   return v ? String(v.t ?? "").trim() : null;
 }
 /** Elige un don de la herencia o lo tira con 1d10, repitiendo los 10 y los que ya tiene (48). */
 export async function elegirDon(a) {
-  const k = a.system.herencia?.system.clave, libres = donesLibres(k, a.system.dones.map(d => d.system.clave)); if (!libres.length) return void ui.notifications.warn("No quedan dones de tu herencia por descubrir.") ?? null;
-  const v = await pregunta({ titulo: "Descubrir un don", ancho: 560, tinta: k, contenido: fichas("n", Object.fromEntries(libres.map(d => [d.i, { html: `<b>${esc(d.nombre)}</b><small>${esc(d.texto)}</small>` }])), libres[0].i, { clase: "vb-largas vb-alta" }), botones: [{ action: "ok", label: "Descubrir", icon: "fa-solid fa-moon", default: true }, { action: "azar", label: "Al azar, 1d10", icon: "fa-solid fa-dice-d10" }] });
+  const k = a.system.herencia?.system.clave, libres = donesLibres(k, a.system.dones.map(d => d.system.clave)); if (!libres.length) return void ui.notifications.warn(tr("vileborn.UI.NoQuedanDonesDeTuHerencia")) ?? null;
+  const v = await pregunta({ titulo: tr("vileborn.UI.DescubrirUnDon"), ancho: 560, tinta: k, contenido: fichas("n", Object.fromEntries(libres.map(d => [d.i, { html: `<b>${esc(d.nombre)}</b><small>${esc(d.texto)}</small>` }])), libres[0].i, { clase: "vb-largas vb-alta" }), botones: [{ action: "ok", label: tr("vileborn.UI.Descubrir"), icon: "fa-solid fa-moon", default: true }, { action: "azar", label: tr("vileborn.UI.AlAzar1d10"), icon: "fa-solid fa-dice-d10" }] });
   if (!v) return null; if (v.boton !== "azar") return Number(v.n);
   for (;;) { const n = (await tira("1d10")).total - 1; if (libres.some(d => d.i === n)) return n; }
 }
@@ -152,7 +153,7 @@ export async function elegirDon(a) {
 export async function ponerItem(actor, d) {
   if (["trasfondo", "herencia", "aptitud"].includes(d.type)) {
     const viejo = actor.items.filter(i => i.type === d.type);
-    if (viejo.length && !await confirma(`Cambiar ${C.TIPOS_ITEM[d.type].toLowerCase()}`, `¿Sustituir «${esc(viejo[0].name)}» por «${esc(d.name)}»? Los enfoques y rasgos no cambian solos.`)) return null;
+    if (viejo.length && !await confirma(tr("vileborn.UI.CambiarP", { p: C.TIPOS_ITEM[d.type].toLowerCase() }), tr("vileborn.UI.SustituirNamePorName2LosEnfoques", { name: esc(viejo[0].name), name2: esc(d.name) }))) return null;
     if (viejo.length) await actor.deleteEmbeddedDocuments("Item", viejo.map(i => i.id));
     const r = d.type === "herencia" && retratoDe("vilnacido", d.system.clave); if (r && (actor.img.startsWith(RUTA) || actor.img.startsWith(`${ID}-manual/`))) await actor.update({ img: r.img, "prototypeToken.texture.src": r.ficha });
   } else if (d.type === "don" && actor.items.some(i => i.type === "don" && i.name === d.name)) return void ui.notifications.warn(`${actor.name} ya tiene «${d.name}».`) ?? null;
@@ -212,8 +213,8 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
     return Object.assign(ctx, {
       item: i, s, fuente: i._source.system, editable: this.isEditable, tipo: C.TIPOS_ITEM[i.type], es: { [i.type]: true, origen: ["trasfondo", "herencia"].includes(i.type) }, clave: s.herencia || (i.type === "herencia" ? s.clave : ""),
       personalidad: s.personalidad?.join(", "), entrenamiento: s.entrenamiento?.join(", "), enfoquesTexto: s.enfoques?.map(k => nom[k]).join(" y "), nombresEnfoque: { "": "Ninguno", ...nom }, estados: { "": "Ninguno", ...est },
-      mods: s.mods?.map((m, n) => ({ ...m, n, texto: textoEfecto(m), dura: m.dura, duraTexto: C.DURACIONES[m.dura] })), tiposMod: C.TIPOS_MOD, duraciones: C.DURACIONES, ques: { todos: "Todas las pruebas", ...nom, ...est, lazos: "Lazos", motivaciones: "Motivaciones", herida: "Heridas", elegir: "Enfoque a elegir" },
-      riesgos: C.RIESGOS, queRiesgo: { "": "Nada", ...est, herida: "Herida", texto: "Lo que dice el texto", oscuridad: "Herida o estado, elige la Oscuridad", efecto: "Un efecto" }, reglas: i.type === "don" ? C.REGLAS_DON : C.REGLAS_APTITUD, materiales: C.MATERIALES, material: C.MATERIALES[s.material], descripcionHTML: await enriquecer(i, s.descripcion)
+      mods: s.mods?.map((m, n) => ({ ...m, n, texto: textoEfecto(m), dura: m.dura, duraTexto: C.DURACIONES[m.dura] })), tiposMod: C.TIPOS_MOD, duraciones: C.DURACIONES, ques: { todos: tr("vileborn.UI.TodasLasPruebas2"), ...nom, ...est, lazos: "Lazos", motivaciones: "Motivaciones", herida: "Heridas", elegir: tr("vileborn.UI.EnfoqueAElegir") },
+      riesgos: C.RIESGOS, queRiesgo: { "": "Nada", ...est, herida: "Herida", texto: tr("vileborn.UI.LoQueDiceElTexto"), oscuridad: tr("vileborn.UI.HeridaOEstadoEligeLaOscuridad"), efecto: tr("vileborn.UI.UnEfecto") }, reglas: i.type === "don" ? C.REGLAS_DON : C.REGLAS_APTITUD, materiales: C.MATERIALES, material: C.MATERIALES[s.material], descripcionHTML: await enriquecer(i, s.descripcion)
     });
   }
 }

@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import Handlebars from "handlebars";
 import { JSDOM } from "jsdom";
+import { i18n, localize } from "./i18n-simulado.mjs";
 
 const raiz = new URL("..", import.meta.url).pathname;
 const { window } = new JSDOM("<!doctype html>");
@@ -86,7 +87,7 @@ Object.assign(globalThis, {
   canvas: { tokens: { controlled: [] }, grid: { measurePath: ([a, b]) => ({ distance: Math.hypot(a.x - b.x, a.y - b.y) }) } },
   ui: { notifications: { warn: t => { sim.avisos.push(t); }, info: t => { sim.avisos.push(t); }, error: t => { sim.avisos.push(t); } } },
   CONFIG: { Actor: { dataModels: {} }, Item: { dataModels: {} }, Dice: { rollModes: { publicroll: "Pública", gmroll: "Privada para el DJ", blindroll: "Oculta para el DJ", selfroll: "Solo para mí" } }, sounds: {} },
-  game: { user: director, combat: null, actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n: { localize: x => x }, users: { activeGM: director }, settings: { get: (a, k) => (k === "rollMode" ? "publicroll" : clon(ajustes.get(k))), set: async (a, k, v) => { await new Promise(r => setTimeout(r, 1)); ajustes.set(k, v); } } },
+  game: { user: director, combat: null, actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n, users: { activeGM: director }, settings: { get: (a, k) => (k === "rollMode" ? "publicroll" : clon(ajustes.get(k))), set: async (a, k, v) => { await new Promise(r => setTimeout(r, 1)); ajustes.set(k, v); } } },
   foundry: {
     abstract: { TypeDataModel }, data: { fields: { NumberField: Numero, StringField: Texto, BooleanField: Campo, HTMLField: Texto, SchemaField: Esquema, ArrayField: Lista, ObjectField: Objeto } },
     utils: { getProperty: get, debounce: f => f, deepClone: clon, mergeObject: mezclar, escapeHTML: s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) },
@@ -98,7 +99,7 @@ Object.assign(globalThis, {
 });
 
 const H = Handlebars.create();
-H.registerHelper({ lt: (a, b) => a < b, eq: (a, b) => a === b, gt: (a, b) => a > b, or: (...a) => a.slice(0, -1).some(Boolean), checked: v => (v ? "checked" : ""), numberFormat: (v, o) => (o.hash.sign && v >= 0 ? `+${v}` : `${v}`), selectOptions: (o, { hash }) => new H.SafeString(Object.entries(o).map(([k, v]) => `<option value="${k}" ${String(k) === String(hash.selected) ? "selected" : ""}>${v}</option>`).join("")) });
+H.registerHelper({ localize, lt: (a, b) => a < b, eq: (a, b) => a === b, gt: (a, b) => a > b, or: (...a) => a.slice(0, -1).some(Boolean), checked: v => (v ? "checked" : ""), numberFormat: (v, o) => (o.hash.sign && v >= 0 ? `+${v}` : `${v}`), selectOptions: (o, { hash }) => new H.SafeString(Object.entries(o).map(([k, v]) => `<option value="${k}" ${String(k) === String(hash.selected) ? "selected" : ""}>${v}</option>`).join("")) });
 for (const p of ["parte-anillo", "parte-suelo", "chat-botones"]) H.registerPartial(`systems/vileborn/templates/${p}.hbs`, fs.readFileSync(`${raiz}templates/${p}.hbs`, "utf8"));
 const cache = new Map();
 export function pintar(ruta, datos) { if (!cache.has(ruta)) cache.set(ruta, H.compile(fs.readFileSync(raiz + ruta, "utf8"))); return cache.get(ruta)(datos, { allowProtoPropertiesByDefault: true, allowProtoMethodsByDefault: true }); }
