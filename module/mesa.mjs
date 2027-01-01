@@ -34,7 +34,7 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       actos: C.ACTOS.map((label, i) => ({ n: i + 1, label: rapida() ? tr("vileborn.UI.ExperienciaP", { p: i + 1 }) : label, actual: i + 1 === n })), rapida: rapida(), reglasActo: [tr("vileborn.UI.SeGuardanHastaNPPor", { n, p: n === 1 ? tr("vileborn.UI.Dado") : tr("vileborn.UI.Dados") }), tr("vileborn.UI.ElEnsuenoCreaAdiccionConP", { p: n === 1 ? tr("vileborn.UI.Un1") : `1 a ${n}` })],
       grupo: vilnacidos().map(a => ({ ...ficha(a), hecho: t.hechos.includes(a.id) })), turno: t, segundo: n >= 2, reserva: game.settings.get(ID, "reserva").map((x, i) => ({ ...x, i })),
-      reto: r && { uuid: r.uuid, nombre: r.name, cat: r.system.cat.label, infortunio: r.system.infortunio, valor: r.system.progreso.value, max: r.system.progreso.max, casillas: Array.from({ length: r.system.progreso.max }, (_, i) => ({ n: i + 1, puesta: i < r.system.progreso.value, roja: r.system.detonantes.some(d => d.casilla === i + 1) })) }
+      reto: r && { uuid: r.uuid, nombre: r.name, cat: r.system.cat.label, infortunio: r.system.infortunio, valor: r.system.progreso.value, max: r.system.progreso.max, casillas: Array.from({ length: Math.min(200, r.system.progreso.max) }, (_, i) => ({ n: i + 1, puesta: i < r.system.progreso.value, roja: r.system.detonantes.some(d => d.casilla === i + 1) })) }
     };
   }
   static async reaccion() {
@@ -76,7 +76,7 @@ export class Turnos extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = { hoja: { template: `${RUTA}/templates/turnos.hbs` } };
   async _prepareContext() {
     const t = turno(), r = retoActivo(), ve = r && (game.user.isGM || game.settings.get(ID, "progresoVisible")), l = vilnacidos(), mio = miPersonaje();
-    return { n: t.n, dj: game.user.isGM, todos: l.filter(a => !a.system.fuera).every(a => t.hechos.includes(a.id)), grupo: l.map(a => ({ ...ficha(a), hecho: t.hechos.includes(a.id), pasa: t.pasan.includes(a.id), mio: a.isOwner && (game.user.isGM || a === mio) && !t.hechos.includes(a.id) && !a.system.fuera })), reto: ve && { nombre: r.name, casillas: Array.from({ length: r.system.progreso.max }, (_, i) => ({ puesta: i < r.system.progreso.value })) } };
+    return { n: t.n, dj: game.user.isGM, todos: l.filter(a => !a.system.fuera).every(a => t.hechos.includes(a.id)), grupo: l.map(a => ({ ...ficha(a), hecho: t.hechos.includes(a.id), pasa: t.pasan.includes(a.id), mio: a.isOwner && (game.user.isGM || a === mio) && !t.hechos.includes(a.id) && !a.system.fuera })), reto: ve && { nombre: r.name, casillas: Array.from({ length: Math.min(200, r.system.progreso.max) }, (_, i) => ({ puesta: i < r.system.progreso.value })) } };
   }
 }
 let mesa, turnos;

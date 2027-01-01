@@ -83,7 +83,7 @@ export class HojaVilnacido extends HojaBase {
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), a = this.actor, s = a.system, edicion = this.isEditable && this._edicion, no = R.anulados(s.estados, s.ignora), k = s.herencia?.system.clave ?? "";
     const orden = l => l.slice().sort((x, y) => x.sort - y.sort), rapida = game.settings.get(ID, "progresion") === "rapida", ya = acto();
-    const rasgos = g => Array.from({ length: Math.max(5, s[g].length) }, (_, i) => ({ i, t: s[g][i] ?? "", g, largo: (s[g][i]?.length ?? 0) > 12, no: no.has(g), subrayado: g === "personalidad" && s.subrayados.has(s[g][i]) }));
+    const rasgos = g => Array.from({ length: Math.min(200, Math.max(5, s[g].length)) }, (_, i) => ({ i, t: s[g][i] ?? "", g, largo: (s[g][i]?.length ?? 0) > 12, no: no.has(g), subrayado: g === "personalidad" && s.subrayados.has(s[g][i]) }));
     const mods = q => { const l = s.mods.filter(m => ["bono", "ventaja", "desventaja"].includes(m.tipo) && !m.cond && (m.que === "todos" || m.que === q)), b = l.filter(m => m.tipo === "bono").reduce((t, m) => t + m.valor, 0) - R.restaEstados(s.estados, s.ignora, q).length, v = R.sentido(l.filter(m => m.tipo === "ventaja").length, l.filter(m => m.tipo === "desventaja").length); return { b: b ? R.signo(b) : "", malo: b < 0, v }; };
     const fuerza = R.umbralDeMarcas(s.marcas), n = s.marcasTotal;
     return Object.assign(ctx, {
@@ -180,7 +180,7 @@ export class HojaReto extends HojaBase {
     const ctx = await super._prepareContext(o), a = this.actor, s = a.system, rojas = new Set(s.detonantes.map(d => d.casilla)), et = (l, g) => l.map((x, i) => ({ ...x, i, g, resumen: x.acciones.map(resumen).filter(Boolean).join(" "), hay: x.acciones.length > 0 && x.acciones.some(q => q.tipo) }));
     return Object.assign(ctx, {
       actor: a, s, fuente: a._source.system, editable: this.isEditable, edicion: this.isEditable && this._edicion, clave: s.cat.marco, tintaReto: s.cat.tinta, figura: figuraReto(a), activo: game.settings.get(ID, "retoActivo") === a.uuid, dj: game.user.isGM,
-      categorias: Object.fromEntries(Object.entries(C.CATEGORIAS).map(([k, c]) => [k, c.label])), casillas: Array.from({ length: s.progreso.max }, (_, i) => ({ n: i + 1, puesta: i < s.progreso.value, roja: rojas.has(i + 1) })),
+      categorias: Object.fromEntries(Object.entries(C.CATEGORIAS).map(([k, c]) => [k, c.label])), casillas: Array.from({ length: Math.min(200, s.progreso.max) }, (_, i) => ({ n: i + 1, puesta: i < s.progreso.value, roja: rojas.has(i + 1) })),
       enfoques: Object.entries(C.ENFOQUES).map(([k, e]) => { const n = R.modReto(s, k); return { k, label: e.label, base: s.dificultades[k], n: n ? R.signo(n) : "0", cero: !n, cambia: n !== s.dificultades[k] }; }),
       oscuro: et(s.oscuro, "oscuro"), detonantes: et(s.detonantes, "detonantes").map(d => ({ ...d, cambio: cambio(d.cambia) })), comps: s.complicaciones.map((t, i) => ({ i, t, label: [...Object.values(C.ESTADOS).map(e => e.label), "Herida"][i] })), notasHTML: await enriquecer(a, s.notas)
     });
