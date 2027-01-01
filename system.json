@@ -197,5 +197,6 @@
   "download": "https://github.com/elfonochasis/foundryvtt_vileborn/releases/latest/download/vileborn.zip",
   "license": "LICENSE.txt",
   "bugs": "https://github.com/elfonochasis/foundryvtt_vileborn/issues",
-  "readme": "https://github.com/elfonochasis/foundryvtt_vileborn#readme"
+  "readme": "https://github.com/elfonochasis/foundryvtt_vileborn#readme",
+  "media": [{"type": "cover", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_vileborn/main/docs/capturas/hoja.jpg"}, {"type": "screenshot", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_vileborn/main/docs/capturas/hoja.jpg"}]
 }
