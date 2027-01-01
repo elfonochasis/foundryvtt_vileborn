@@ -10,6 +10,7 @@ import { aviso, confirma, esc, fichas, pregunta, tinta, tira } from "./tarjetas.
 import { figura, figuraReto, retratoDe } from "./laminas.mjs";
 import { t as tr } from "./i18n.mjs";
 
+import { delFormulario, listaViva } from "./guardado.mjs";
 const { ID, RUTA } = C;
 const { HandlebarsApplicationMixin } = foundry.applications.api, { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
 const enriquecer = (doc, v) => foundry.applications.ux.TextEditor.implementation.enrichHTML(v ?? "", { relativeTo: doc, secrets: doc.isOwner });
@@ -38,7 +39,7 @@ class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
   _edicion = false;
   get actor() { return this.document; }
   item(el) { return this.actor.items.get(el.closest("[data-item-id]")?.dataset.itemId); }
-  _processFormData(ev, form, datos) { const d = super._processFormData(ev, form, datos); if (d.system) aListas(d.system, this.document.toObject().system); return d; }
+  _processFormData(ev, form, datos) { const d = super._processFormData(ev, form, datos); if (d.system) aListas(d.system, this.document.toObject().system); return delFormulario(this, d, { listas: false }); }
   async _onRender(ctx, o) {
     await super._onRender(ctx, o); medirMarea(this);
     this.element.querySelectorAll("[data-item-id][draggable='true']").forEach(el => el.addEventListener("dragstart", ev => { const i = this.item(el); if (i) ev.dataTransfer.setData("text/plain", JSON.stringify(i.toDragData())); }));
@@ -71,7 +72,7 @@ export class HojaVilnacido extends HojaBase {
       quitarEfecto(ev, el) { return this.actor.quitarEfecto(Number(el.dataset.i)); },
       async tentaculos() { const r = await tira("2d8"); return aviso(this.actor, tr("vileborn.UI.TentaculosDeOscuridad"), tr("vileborn.UI.ActuanCon2d8P", { p: r.dice[0].results.map(x => x.result).join(" y ") }), { rolls: [r], oscura: true }); },
       lazos() { return completarLazos(this.actor); },
-      lazo(ev, el) { const l = this.actor.toObject().system.lazos, x = l[el.dataset.i], q = el.dataset.que; if (q === "quitar") l.splice(el.dataset.i, 1); else if (q === "usos") x.usos = x.usos >= this.actor.system.usosLazo ? 0 : x.usos + 1; else x.valor = Math.max(0, Math.min(10, x.valor + Number(q))); return this.actor.update({ "system.lazos": l }); },
+      lazo(ev, el) { const l = listaViva(this, "system.lazos"), x = l[el.dataset.i], q = el.dataset.que; if (q === "quitar") l.splice(el.dataset.i, 1); else if (q === "usos") x.usos = x.usos >= this.actor.system.usosLazo ? 0 : x.usos + 1; else x.valor = Math.max(0, Math.min(10, x.valor + Number(q))); return this.actor.update({ "system.lazos": l }); },
       avance: HojaVilnacido.#avance, rasgo: HojaVilnacido.#rasgo, quitarRasgo(ev, el) { const l = [...this.actor.system[el.dataset.g]]; l.splice(el.dataset.i, 1); return this.actor.update({ [`system.${el.dataset.g}`]: l }); },
       async nuevo(ev, el) { const [i] = await this.actor.createEmbeddedDocuments("Item", [{ name: tr("vileborn.UI.TipoSinNombre", { tipo: C.TIPOS_ITEM[el.dataset.tipo] }), type: el.dataset.tipo }]); return i.sheet.render({ force: true }); },
       compendio(ev, el) { return game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }); }
@@ -170,8 +171,8 @@ export class HojaReto extends HojaBase {
       activar() { const u = this.actor.uuid, r = game.settings.get(ID, "retoActivo"); return game.settings.set(ID, "retoActivo", r === u ? "" : u).then(() => this.render()); },
       efecto(ev, el) { const x = this.actor.system[el.dataset.g][el.dataset.i]; return efectoDeReto(this.actor, x.acciones, {}); },
       detonante(ev, el) { const l = this.actor.toObject().system.detonantes; l[el.dataset.i].activado = !l[el.dataset.i].activado; return this.actor.update({ "system.detonantes": l }); },
-      fila(ev, el) { const g = el.dataset.g, l = this.actor.toObject().system[g]; l.push(g === "oscuro" ? { min: 8, texto: "" } : g === "detonantes" ? { casilla: 1, texto: "" } : ""); return this.actor.update({ [`system.${g}`]: l }); },
-      quitarFila(ev, el) { const g = el.dataset.g, l = this.actor.toObject().system[g]; l.splice(el.dataset.i, 1); return this.actor.update({ [`system.${g}`]: l }); }
+      fila(ev, el) { const g = el.dataset.g, l = listaViva(this, `system.${g}`); l.push(g === "oscuro" ? { min: 8, texto: "" } : g === "detonantes" ? { casilla: 1, texto: "" } : ""); return this.actor.update({ [`system.${g}`]: l }); },
+      quitarFila(ev, el) { const g = el.dataset.g, l = listaViva(this, `system.${g}`); l.splice(el.dataset.i, 1); return this.actor.update({ [`system.${g}`]: l }); }
     }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/reto.hbs`, scrollable: [""] } };
@@ -196,8 +197,8 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
     classes: [ID, "vb-hoja", "vb-objeto"], position: { width: 560, height: 640 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
       elegirImagen,
-      otroMod() { return this.document.update({ "system.mods": [...this.document.toObject().system.mods, { tipo: "bono", que: "todos", valor: 1, dura: this.document.type === "aptitud" ? "siempre" : "escena", cond: "" }] }); },
-      quitarMod(ev, el) { const l = this.document.toObject().system.mods; l.splice(el.dataset.i, 1); return this.document.update({ "system.mods": l }); }
+      otroMod() { return this.document.update({ "system.mods": [...listaViva(this, "system.mods"), { tipo: "bono", que: "todos", valor: 1, dura: this.document.type === "aptitud" ? "siempre" : "escena", cond: "" }] }); },
+      quitarMod(ev, el) { const l = listaViva(this, "system.mods"); l.splice(el.dataset.i, 1); return this.document.update({ "system.mods": l }); }
     }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
@@ -206,7 +207,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
   _processFormData(ev, form, datos) {
     const d = super._processFormData(ev, form, datos), s = d.system; if (!s) return d;
     for (const k of ["personalidad", "entrenamiento"]) if (typeof s[k] === "string") s[k] = s[k].split(",").map(t => t.trim()).filter(Boolean);
-    return aListas(s, this.document.toObject().system), d;
+    aListas(s, this.document.toObject().system); return delFormulario(this, d, { listas: false });
   }
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), i = this.document, s = i.system, nom = Object.fromEntries(Object.entries(C.ENFOQUES).map(([k, e]) => [k, e.label])), est = Object.fromEntries(Object.entries(C.ESTADOS).map(([k, e]) => [k, e.label]));
