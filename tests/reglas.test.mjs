@@ -1,3 +1,4 @@
+import "./i18n-simulado.mjs";
 // Los ejemplos numéricos del manual, como pruebas. Entre paréntesis, la página.
 import test from "node:test";
 import assert from "node:assert/strict";

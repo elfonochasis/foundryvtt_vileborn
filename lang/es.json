@@ -12,5 +12,1627 @@
       "don": "Don",
       "recurso": "Recurso"
     }
+  },
+  "vileborn": {
+    "UI": {
+      "PagPag": "Pág. {pag}",
+      "RepetidoPorPor": "Repetido por {por}",
+      "LazoDeLazoSalioN": "Lazo de {lazo} (salió {n})",
+      "SalioN": "Salió {n}",
+      "DadoOscuro": "Dado oscuro",
+      "FuerzaUmbralOMas": ": {fuerza}, {umbral} o más",
+      "ParaElExitoCuentaComoV": ". Para el éxito cuenta como {v}",
+      "ComplicacionParaDe": "Complicación para {de}",
+      "QuedanNComplicaciones": "Quedan {n} complicaciones",
+      "Queda1Complicacion": "Queda 1 complicación",
+      "GuardarParaDespues": "Guardar para después",
+      "DestinoEscritoGuardarlaParaDespues": "Destino escrito: guardarla para después",
+      "Pasos": "Pasos",
+      "TodoAlAzar": "Todo al azar",
+      "QuienEras": "¿Quién eras?",
+      "TuVidaAntesDeQueLa": "Tu vida antes de que la Orden te reclutara.",
+      "AlAzar": "Al azar",
+      "Aptitud": "Aptitud",
+      "Personalidad": "Personalidad",
+      "PersonalidadPropia": "Personalidad propia",
+      "OEscribeLaTuya": "O escribe la tuya",
+      "Entrenamiento": "Entrenamiento",
+      "EntrenamientoPropio": "Entrenamiento propio",
+      "OEscribeElTuyo": "O escribe el tuyo",
+      "QueDespertoEnTi": "¿Qué despertó en ti?",
+      "TuVinculoConLaOscuridadCon": "Tu vínculo con la Oscuridad, con sus dones y su impulso.",
+      "Impulso": "Impulso:",
+      "PrimerDon": "Primer don",
+      "Tirar1d10": "Tirar 1d10",
+      "ToquesFinales": "Toques finales",
+      "Nombre": "Nombre",
+      "NombreAlAzar": "Nombre al azar",
+      "LemaSiQuieres": "Lema, si quieres",
+      "UnaFraseQueTeDefina": "Una frase que te defina",
+      "RasgoDistintivoSiQuieres": "Rasgo distintivo, si quieres",
+      "RasgoAlAzar": "Rasgo al azar",
+      "SucesoDeTuPasadoSiQuieres": "Suceso de tu pasado, si quieres",
+      "SucesoAlAzar": "Suceso al azar",
+      "Enfoques": "Enfoques",
+      "UsarTrasfondoYHerencia": "Usar trasfondo y herencia",
+      "CreacionLibre": "Creación libre",
+      "Reparte4AumentosTeQuedanQuedan": "Reparte 4 aumentos. Te quedan {quedan}.",
+      "BajarLabel": "Bajar {label}",
+      "SubirLabel": "Subir {label}",
+      "FaltaFaltan": "Falta: {faltan}.",
+      "Atras": "Atrás",
+      "Terminar": "Terminar",
+      "Siguiente": "Siguiente",
+      "DonDeLaExperiencia": "Don de la experiencia",
+      "Acto": "Acto",
+      "ActoN": "Acto {n}",
+      "PedirReaccion": "Pedir reacción",
+      "AcabarTurnos": "Acabar turnos",
+      "ActuarPorTurnos": "Actuar por turnos",
+      "TurnoNSiguiente": "Turno {n}: siguiente",
+      "FinDeEscena": "Fin de escena",
+      "FinDeSesion": "Fin de sesión",
+      "NuevaMision": "Nueva misión",
+      "Vilnacidos": "Vilnacidos",
+      "AbrirLaHojaDeNombre": "Abrir la hoja de {nombre}",
+      "FueraDeJuego": "Fuera de juego",
+      "Heridas": "Heridas",
+      "CasillasMarcadasEnHerenciaYDones": "Casillas marcadas en herencia y dones",
+      "DosisDeEnsueno": "Dosis de ensueño",
+      "Complicar": "Complicar",
+      "Tentar": "Tentar",
+      "Gasta1PuntoParaCausarUna": "Gasta 1 punto para causar una complicación",
+      "AbstinenciaAdiccion": "Abstinencia ({adiccion})",
+      "AunNoHayVilnacidosEnEste": "Aún no hay vilnacidos en este mundo.",
+      "RetoEnJuego": "Reto en juego",
+      "Marcar1": "Marcar 1",
+      "Quitar1": "Quitar 1",
+      "GuardarUnaComplicacion": "Guardar una complicación",
+      "AbreUnRetoYPulsaEl": "Abre un reto y pulsa el rayo para que las pruebas vayan contra él.",
+      "ComplicacionesGuardadas": "Complicaciones guardadas",
+      "ContraContra": "contra {contra}",
+      "Usar": "Usar",
+      "Descartar": "Descartar",
+      "Retos": "Retos",
+      "PersonajesSecundarios": "Personajes secundarios",
+      "Tablas": "Tablas",
+      "PantallaDeReglas": "Pantalla de reglas",
+      "CambiarLaImagen": "Cambiar la imagen",
+      "Resumen": "Resumen",
+      "Efecto": "Efecto",
+      "Enfoques2": "Enfoques:",
+      "PersonalidadSeparadaPorComas": "Personalidad, separada por comas",
+      "EntrenamientoSeparadoPorComas": "Entrenamiento, separado por comas",
+      "Impulso2": "Impulso",
+      "ComoCreceElImpulso": "Cómo crece el impulso",
+      "EfectoSecundario": "Efecto secundario",
+      "Cuando": "Cuándo",
+      "QueOcurre": "Qué ocurre",
+      "TextoDelEfectoSecundario": "Texto del efecto secundario",
+      "ExitoAutomatico": "Éxito automático",
+      "UsoEspecial": "Uso especial",
+      "GastaLaAccionDelTurno": "Gasta la acción del turno",
+      "SirveParaReaccionarAUnAtaque": "Sirve para reaccionar a un ataque físico sin tirar",
+      "ExitoAutomaticoEn": "Éxito automático en",
+      "ACambioDeSufrir": "A cambio de sufrir",
+      "N1d6ConUnParNoSufres": "1d6: con un par no sufres",
+      "ReglaEspecial": "Regla especial",
+      "N1d6Par": "1d6, par",
+      "N1d6Impar": "1d6, impar",
+      "UnaVezPorSesion": "Una vez por sesión",
+      "Material": "Material",
+      "Cantidad": "Cantidad",
+      "SeGastaAlUsarlo": "Se gasta al usarlo",
+      "EfectosAutomaticos": "Efectos automáticos",
+      "Tipo": "Tipo",
+      "SobreQue": "Sobre qué",
+      "Valor": "Valor",
+      "Duracion": "Duración",
+      "CondicionSiLaTiene": "Condición, si la tiene",
+      "Condicion": "Condición",
+      "Quitar": "Quitar",
+      "AnadirEfecto": "Añadir efecto",
+      "Notas": "Notas",
+      "ManualPagPag": "Manual, pág. {pag}",
+      "Categoria": "Categoría",
+      "RetoActivoLasPruebasVanContra": "Reto activo: las pruebas van contra él",
+      "PonerEnJuegoLasPruebasIran": "Poner en juego: las pruebas irán contra él",
+      "ReiniciarElReto": "Reiniciar el reto",
+      "Editar": "Editar",
+      "Progreso": "Progreso",
+      "Exitos": "Éxitos",
+      "MundanosConArmasNormalesSeRegenera": "{mundanos} con armas normales: se regenera al final del turno.",
+      "Regenerar": "Regenerar",
+      "Descripcion": "Descripción",
+      "Dificultad": "Dificultad",
+      "SeSumaALaDificultadBase": "se suma a la dificultad base",
+      "EnCadaPruebaSeAplicaEl": "en cada prueba, se aplica el tramo más alto",
+      "Desde": "Desde",
+      "Aplicar": "Aplicar",
+      "Detonantes": "Detonantes",
+      "AlMarcarLaCasilla": "al marcar la casilla",
+      "Casilla": "Casilla",
+      "ActivadoPulsaParaAnularlo": "Activado. Pulsa para anularlo",
+      "SinActivar": "Sin activar",
+      "AnadirDetonante": "Añadir detonante",
+      "ReglasEspeciales": "Reglas especiales",
+      "Regla": "Regla",
+      "AnadirRegla": "Añadir regla",
+      "IdeasDeComplicaciones": "Ideas de complicaciones",
+      "Grupo": "Grupo",
+      "QuienEs": "Quién es",
+      "PapelNarrativo": "Papel narrativo",
+      "Interpretacion": "Interpretación",
+      "TurnoN": "Turno {n}",
+      "Renuncia": "Renuncia",
+      "HaActuado": "Ha actuado",
+      "PuedeActuar": "Puede actuar",
+      "YaHeActuado": "Ya he actuado",
+      "YaHaActuado": "Ya ha actuado",
+      "RenunciarALaAccion": "Renunciar a la acción",
+      "Renunciar": "Renunciar",
+      "SiguienteTurno": "Siguiente turno",
+      "Lema": "Lema",
+      "TerminarLaEdicion": "Terminar la edición",
+      "EditarLaHoja": "Editar la hoja",
+      "CreacionGuiada": "Creación guiada",
+      "EsteVilnacidoAunNoTienePasado": "Este vilnacido aún no tiene pasado ni herencia.",
+      "CrearVilnacido": "Crear vilnacido",
+      "NotaClicPruebaMayusTiraYa": "{nota}. Clic: prueba. Mayús: tira ya con dificultad 5",
+      "Ventaja": "ventaja",
+      "Desv": "desv.",
+      "ReaccionarConLabel": "Reaccionar con {label}",
+      "QuitarT": "Quitar {t}",
+      "Trasfondo": "Trasfondo",
+      "UsadaEnEstaSesion": "Usada en esta sesión",
+      "VolverATenerlaDisponible": "Volver a tenerla disponible",
+      "ArrastraUnTrasfondoYUnaAptitud": "Arrastra un trasfondo y una aptitud del compendio.",
+      "Motivaciones": "Motivaciones",
+      "LabelUsada": "{label} usada",
+      "RecuperarTrasUnProgresoSignificativo": "Recuperar tras un progreso significativo",
+      "MarcarSinUsar": "Marcar sin usar",
+      "UsarMarcaLaCasilla": "Usar: marca la casilla",
+      "LoQueTeOrdenaLaOrden": "Lo que te ordena la Orden",
+      "LoQueDeVerdadTeImporta": "Lo que de verdad te importa",
+      "Lazos": "Lazos",
+      "AnadirALosDemasVilnacidosCon": "Añadir a los demás vilnacidos, con un 4",
+      "AnadirALosDemasVilnacidos": "Añadir a los demás vilnacidos",
+      "LazoConNombreUsado": "Lazo con {nombre} usado",
+      "SeUsaDesdeLaTiradaDel": "Se usa desde la tirada del otro y se recupera al cambiar de acto",
+      "Debilitar": "Debilitar",
+      "Fortalecer": "Fortalecer",
+      "PulsaElIconoParaAnotarA": "Pulsa el icono para anotar a tus compañeros.",
+      "Recursos": "Recursos",
+      "AbrirElCompendioDeRecursos": "Abrir el compendio de recursos",
+      "RecursoNuevo": "Recurso nuevo",
+      "UsarYGastar": "Usar y gastar",
+      "MostrarEnElChat": "Mostrar en el chat",
+      "UsarName": "Usar {name}",
+      "EliminarName": "Eliminar {name}",
+      "Ensueno": "Ensueño",
+      "QuitarUnaDosis": "Quitar una dosis",
+      "AnadirUnaDosis": "Añadir una dosis",
+      "Consumir": "Consumir",
+      "Fabricar": "Fabricar",
+      "AdiccionAdiccionLaOscuridadPuedeGastarla": "Adicción: {adiccion}. La Oscuridad puede gastarla para complicarte la vida.",
+      "ElEnsuenoHaraEfectoAlFinal": "El ensueño hará efecto al final de la escena.",
+      "Estados": "Estados",
+      "SufrirMayusMarcarSinMas": "Sufrir. Mayús: marcar sin más",
+      "IgnorasElEfecto": "Ignoras el efecto",
+      "DescripcionDeLaHeridaN": "Descripción de la herida {n}",
+      "QueTeHaPasado": "¿Qué te ha pasado?",
+      "HeridaN": "Herida {n}",
+      "NoPuedesActuarNiEnfrentarteA": "No puedes actuar ni enfrentarte a pruebas",
+      "VolverAlJuego": "Volver al juego",
+      "EnCurso": "En curso",
+      "Tirar2d8": "Tirar 2d8",
+      "TerminarNombre": "Terminar {nombre}",
+      "HerenciaOscura": "Herencia oscura",
+      "SinHerencia": "Sin herencia",
+      "MarcaNDeLaHerencia": "Marca {n} de la herencia",
+      "CedeATuImpulsoParaVolver": "Cede a tu impulso para volver a explorarla",
+      "ExplorarLaHerencia": "Explorar la herencia",
+      "ResistirNmarcas": "Resistir ({nMarcas})",
+      "Ceder": "Ceder",
+      "NameMarcado": "{name} marcado",
+      "MarcarOBorrarSinUsarlo": "Marcar o borrar sin usarlo",
+      "SinRasgo": "Sin «{rasgo}»",
+      "Marcado": "Marcado",
+      "UsarDon": "Usar don",
+      "AquiApareceranTusDones": "Aquí aparecerán tus dones.",
+      "Avances": "Avances",
+      "HistoriaYNotas": "Historia y notas",
+      "RasgoDistintivo": "Rasgo distintivo",
+      "SucesoDelPasado": "Suceso del pasado",
+      "VilebornVilnacido": "Vileborn: vilnacido",
+      "VilebornReto": "Vileborn: reto",
+      "VilebornPersonajeSecundario": "Vileborn: personaje secundario",
+      "VilebornObjeto": "Vileborn: objeto",
+      "Progresion": "Progresión",
+      "EnTresActosPag180O": "En tres actos (pág. 180) o rápida, sin actos (pág. 210).",
+      "EnTresActos": "En tres actos",
+      "Rapida": "Rápida",
+      "DetonantesAutomaticos": "Detonantes automáticos",
+      "AlMarcarUnaCasillaRojaDe": "Al marcar una casilla roja de un reto se piden las reacciones y se aplican sus efectos.",
+      "MostrarElProgresoDelReto": "Mostrar el progreso del reto",
+      "LosJugadoresVenLasCasillasDel": "Los jugadores ven las casillas del reto activo en la ventana de turnos.",
+      "ImportarDeTuManual": "Importar de tu manual",
+      "ElegirPdf": "Elegir PDF",
+      "SacaDeTuPropioPdfLas": "Saca de tu propio PDF las ilustraciones para las hojas y las fichas, y las páginas como diarios. El sistema no las incluye.",
+      "MesaDeLaOscuridad": "Mesa de la Oscuridad",
+      "AbrirMiVilnacido": "Abrir mi vilnacido",
+      "ConsumirEnsueno": "Consumir ensueño",
+      "SeleccionaLaFichaDeTuVilnacido": "Selecciona la ficha de tu vilnacido.",
+      "NameNoTieneNombre": "{name} no tiene «{nombre}».",
+      "EsInmuneNoSufreL": "Es inmune: no sufre {l}.",
+      "NameSacaUnNYNo": "{name}: saca un {n} y no sufre {l}.",
+      "NameSacaUnNYNo2": "{name}: saca un {n} y no se libra.",
+      "YaTeniaLSufreUnaHerida": "Ya tenía {l}: sufre una herida en su lugar.",
+      "PeroIgnoraElEfecto": ", pero ignora el efecto",
+      "SufreLNotaP": "Sufre {l}. {nota}{p}.",
+      "PielDeRoble": "Piel de roble",
+      "LeQuedaN": "Le queda {n}.",
+      "YaNoIgnoraraMas": "Ya no ignorará más.",
+      "PIgnoraLaHeridaP2": "{p}: ignora la herida. {p2}",
+      "YaEstabaFueraDeJuego": "Ya estaba fuera de juego.",
+      "SufreSuCuartaHeridaYQueda": "Sufre su cuarta herida y queda fuera de juego.",
+      "SufreUnaHeridaNDe3": "Sufre una herida ({n} de 3).",
+      "PeligroDeMuerte": "Peligro de muerte",
+      "NoQuedaNadieEnPieLa": "No queda nadie en pie. La Oscuridad narra qué ocurre:",
+      "VuelveAlJuego": "Vuelve al juego",
+      "ConservaSusHeridasYEstados": "Conserva sus heridas y estados.",
+      "CedeASuImpulso": "Cede a su impulso",
+      "SuMarca": "su marca",
+      "BorraPNarraComoPierdesEl": "Borra {p}. Narra cómo pierdes el control y qué consecuencias tiene.",
+      "AcabaP": "Acaba: {p}.",
+      "ElEnsuenoCuraSusHeridasY": "El ensueño cura sus heridas y borra sus marcas.",
+      "VuelveAlJuego2": "Vuelve al juego.",
+      "EstasFueraDeJuego": "Estás fuera de juego.",
+      "UnDonTeImpideUsarTus": "Un don te impide usar tus motivaciones.",
+      "ConConfusionNoPuedesUsarTus": "Con confusión no puedes usar tus motivaciones.",
+      "YaTienesUnLazoConTodos": "Ya tienes un lazo con todos los vilnacidos.",
+      "AunNoHayOtrosVilnacidos": "Aún no hay otros vilnacidos.",
+      "RasgosDelTrasfondo": "rasgos del trasfondo",
+      "RasgosDeLaHerencia": "rasgos de la herencia",
+      "AumentosDeEnfoque": "aumentos de enfoque",
+      "FaltaElegirP": "Falta elegir: {p}.",
+      "NameYaEstaMarcadoCedeA": "{name} ya está marcado. Cede a tu impulso para volver a usarlo.",
+      "NameEstaFueraDeJuego": "{name} está fuera de juego.",
+      "EsteDonSeUsaDesdeLa": "Este don se usa desde la tarjeta de una prueba, después de ver el dado oscuro.",
+      "TodosTusEnfoquesEstanYaEn": "Todos tus enfoques están ya en d10.",
+      "QueEnfoqueAumentaDuranteLaEscena": "¿Qué enfoque aumenta durante la escena?",
+      "KAumentaUnTamanoDuranteLa": "{k} aumenta un tamaño durante la escena.",
+      "QueRasgoDePersonalidadDejasEn": "¿Qué rasgo de personalidad dejas en el más allá?",
+      "NoPuedeUsarRMientrasEste": "No puede usar «{r}» mientras esté marcado.",
+      "LograUnExitoEnP": "Logra un éxito en {p}.",
+      "EvitaQuedarFueraDeJuego": "Evita quedar fuera de juego.",
+      "UnaHerida": "una herida",
+      "SacaUnNEn1d6": "Saca un {n} en 1d6.",
+      "NameSoloParaLaOscuridad": "{name}: solo para la Oscuridad",
+      "SinEfectoSecundario": "Sin efecto secundario.",
+      "SufreUnaHeridaOUnEstado": "Sufre una herida o un estado, a elección de la Oscuridad.",
+      "Herida": "Herida",
+      "NameSoloSePuedeUsarUna": "{name} solo se puede usar una vez por sesión.",
+      "SacaUnNSale": "Saca un {n}: {sale}",
+      "YaHasUsadoTuDeberLo": "Ya has usado tu deber. Lo recuperas con un progreso significativo.",
+      "YaHasUsadoTuAspiracionLa": "Ya has usado tu aspiración. La recuperas con un progreso significativo.",
+      "NoTienesHeridas": "No tienes heridas.",
+      "NoTienesNingunEstado": "No tienes ningún estado.",
+      "Aspiracion": "Aspiración",
+      "Deber": "Deber",
+      "QueEstadoIgnorasDuranteLaEscena": "¿Qué estado ignoras durante la escena? Al acabar, sufrirás agotamiento.",
+      "NameEstaFueraDeJuegoUn": "{name} está fuera de juego. Un aliado puede inyectarle una dosis.",
+      "NoTeQuedaEnsueno": "No te queda ensueño.",
+      "Un1": "un 1",
+      "UnResultadoDe1ARiesgon": "un resultado de 1 a {riesgoN}",
+      "CuraTodasLasHeridasYBorra": "Cura todas las heridas y borra las marcas de la herencia y los dones. Crea adicción con {p}.",
+      "ParaSoloInyectado": "Para (solo inyectado)",
+      "HaraEfectoAlFinalDeLa": "Hará efecto al final de la escena.",
+      "NameCuraTodasSusHeridasY": "{name} cura todas sus heridas y borra todas sus marcas.",
+      "SinConsecuencias": "Sin consecuencias.",
+      "AdiccionNEn1dDadoP": "Adicción: {n} en 1d{dado}. {p}",
+      "EnsuenoP": "Ensueño {p}",
+      "LosReclutasNoSabenFabricarEnsueno": "Los reclutas no saben fabricar ensueño. Es un secreto de los Guardianes, desde el segundo acto.",
+      "FabricarEnsueno": "Fabricar ensueño",
+      "EliminarP": "Eliminar {p}",
+      "EliminarNameDeName2": "¿Eliminar «{name}» de {name2}?",
+      "CederAlImpulso": "Ceder al impulso",
+      "BorrasLasMarcasDeLaHerencia": "Borras las marcas de la herencia y los dones, y narras cómo pierdes el control.",
+      "Curar": "Curar",
+      "TentaculosDeOscuridad": "Tentáculos de oscuridad",
+      "ActuanCon2d8P": "Actúan con 2d8: {p}.",
+      "TipoSinNombre": "{tipo} sin nombre",
+      "QuitaUnaHerida": "Quita una herida",
+      "QuitaUnEstado": "Quita un estado",
+      "LaIraTeImpideUsarTus": "La ira te impide usar tus lazos",
+      "UnDonTeImpideUsarTus2": "Un don te impide usar tus lazos",
+      "OscuridadPFuerza": "Oscuridad {p}, {fuerza}+",
+      "SinMarcas": "Sin marcas",
+      "AvanceP": "Avance {p}",
+      "TodosTusEnfoquesEstanEnD10": "Todos tus enfoques están en d10.",
+      "MejorarUnEnfoque": "Mejorar un enfoque",
+      "DespiertaUnDonName": "Despierta un don: {name}.",
+      "TodasLasPruebas": "todas las pruebas",
+      "ValorEnE": "{valor} en {e}",
+      "VentajaEnE": "Ventaja en {e}",
+      "DesventajaEnE": "Desventaja en {e}",
+      "ValorAlReaccionarConE": "{valor} al reaccionar con {e}",
+      "MejoraE": "Mejora {e}",
+      "IgnoraSt": "Ignora {st}",
+      "InmuneASt": "Inmune a {st}",
+      "SinQue": "Sin {que}",
+      "Herida2": "herida",
+      "Heridas2": "heridas",
+      "IgnoraValorP": "Ignora {valor} {p}",
+      "AlAcabarSeVaSt": "Al acabar, se va {st}",
+      "AlAcabarSufreSt": "Al acabar, sufre {st}",
+      "ActuanCon2d8": "Actúan con 2d8",
+      "Todos": "Todos",
+      "QuienActua": "Quien actúa",
+      "UnVilnacido": "Un vilnacido",
+      "QuienReaccionDePDificultadP2": "{quien}: reacción de {p} ({dificultad}){p2}.",
+      "RasgoDePersonalidad": "Rasgo de personalidad",
+      "RasgoDeEntrenamiento": "Rasgo de entrenamiento",
+      "UnAdjetivoQueReflejeQuienEres": "Un adjetivo que refleje quién eres.",
+      "UnVerboOSustantivoQueRefleje": "Un verbo o sustantivo que refleje lo que sabes hacer.",
+      "PQueSeaClaroYConcreto": "{p} Que sea claro y concreto.",
+      "Rasgo": "Rasgo",
+      "NoQuedanDonesDeTuHerencia": "No quedan dones de tu herencia por descubrir.",
+      "DescubrirUnDon": "Descubrir un don",
+      "Descubrir": "Descubrir",
+      "AlAzar1d10": "Al azar, 1d10",
+      "CambiarP": "Cambiar {p}",
+      "SustituirNamePorName2LosEnfoques": "¿Sustituir «{name}» por «{name2}»? Los enfoques y rasgos no cambian solos.",
+      "TodasLasPruebas2": "Todas las pruebas",
+      "EnfoqueAElegir": "Enfoque a elegir",
+      "LoQueDiceElTexto": "Lo que dice el texto",
+      "HeridaOEstadoEligeLaOscuridad": "Herida o estado, elige la Oscuridad",
+      "UnEfecto": "Un efecto",
+      "NoSePudoCrearNombre": "No se pudo crear {nombre}.",
+      "ArchivoPdf": "Archivo PDF",
+      "IlustracionesHerenciasVilipendiadosYTras": "Ilustraciones: herencias, vilipendiados y trasfondos",
+      "ReglasYMundoDeEgasComo": "Reglas y mundo de Egas, como diarios para todos",
+      "CampanasYRetosComoDiariosPara": "Campañas y retos, como diarios para la Oscuridad",
+      "EligeTuPdfDelManualBasico": "Elige tu PDF del Manual Básico de Vileborn. Se lee en este ordenador y se guarda en tu carpeta de datos.",
+      "AbriendoElManual": "Abriendo el manual",
+      "NameNoPareceElManualBasico": "{name} no parece el Manual Básico: se esperaban {PAGINAS} páginas y tiene {numPages}.",
+      "NoSePudoGuardarNameComprueba": "No se pudo guardar {name}. Comprueba que tu usuario puede subir archivos.",
+      "PaginaI": "Página {i}",
+      "ManualImportado": "Manual importado.",
+      "Complicacion": "Complicación",
+      "AbstinenciaDeEnsueno": "Abstinencia de ensueño",
+      "DestinoEscrito": "Destino escrito",
+      "ExperienciaP": "Experiencia {p}",
+      "Dado": "dado",
+      "Dados": "dados",
+      "SeGuardanHastaNPPor": "Se guardan hasta {n} {p} por prueba.",
+      "ElEnsuenoCreaAdiccionConP": "El ensueño crea adicción con {p}.",
+      "PedirUnaReaccion": "Pedir una reacción",
+      "UnaHerida2": "Una herida",
+      "SoloUnoDeEllosASu": "Solo uno de ellos, a su elección",
+      "QuienReacciona": "Quién reacciona",
+      "TodosLosVilnacidos": "Todos los vilnacidos",
+      "Opcional": "Opcional",
+      "QuienFalleSufre": "Quien falle sufre",
+      "ElDonDeLaExperiencia": "El don de la experiencia",
+      "ActoNP": "Acto {n}: {p}",
+      "TodosRecuperanSusLazos": " Todos recuperan sus lazos.",
+      "SeGuardaranHastaNPPor": "Se guardarán hasta {n} {p} por prueba y el ensueño creará adicción con {p2}.{p3}",
+      "ComienzaElPActoP2": "Comienza el {p} acto: {p2}",
+      "DesdeAhoraPodeisGuardarHastaN": "Desde ahora podéis guardar hasta {n} {p} por prueba.",
+      "TodosLosLazosVuelvenAEstar": "Todos los lazos vuelven a estar disponibles.",
+      "FinDeLaEscena": "Fin de la escena",
+      "NoQuedanAmenazasInmediatasQuienEste": "No quedan amenazas inmediatas: quien esté fuera de juego vuelve",
+      "AcabanLosEfectosQueDuranToda": "Acaban los efectos que duran toda la escena y hace efecto el ensueño bebido durante los turnos.",
+      "NadieTeniaEfectosPendientes": "Nadie tenía efectos pendientes.",
+      "FinDeLaSesion": "Fin de la sesión",
+      "LasAptitudesDeUnaVezPor": "Las aptitudes de una vez por sesión vuelven a estar disponibles.",
+      "CadaVilnacidoSinEnsuenoRecibeUna": "Cada vilnacido sin ensueño recibe una dosis.",
+      "CadaVilnacidoLaEmpiezaConUna": "Cada vilnacido la empieza con una dosis de ensueño.",
+      "Turnos": "Turnos",
+      "LaOscuridadEs": "La Oscuridad es…",
+      "QuienLoSufre": "¿Quién lo sufre?",
+      "MaldicionName": "Maldición: {name}",
+      "EligeQueSufres": "Elige qué sufres.",
+      "SufrirQ": "Sufrir {q}",
+      "DetonanteCasilla": "Detonante {casilla}",
+      "RetoSuperado": "Reto superado",
+      "NameMaxExitos": "{name}: {max} éxitos.",
+      "DificultadP": "Dificultad: {p}.",
+      "Regeneracion": "Regeneración",
+      "UnaHeridaCausada": "una herida causada",
+      "SeCuraPPorArmasNormales": "Se cura {p} por armas normales.",
+      "AumentarLaIntensidad": "Aumentar la intensidad",
+      "OcurreAlgoQueEmpeoraLaEscena": "Ocurre algo que empeora la escena: refuerzos, un obstáculo nuevo, una relación que se tuerce…",
+      "LaEscenaSeComplica": "La escena se complica",
+      "AlgoEmpeora": "Algo empeora.",
+      "DespertarSuImpulso": "Despertar su impulso",
+      "YaHay3ComplicacionesGuardadasEl": "Ya hay 3 complicaciones guardadas, el máximo de Destino escrito.",
+      "ComplicacionGuardadaEnLaMesaDe": "Complicación guardada en la mesa de la Oscuridad.",
+      "LaOscuridad": "La Oscuridad",
+      "NoHayVilnacidosQueElegir": "No hay vilnacidos que elegir.",
+      "HaceFaltaQueLaOscuridadEste": "Hace falta que la Oscuridad esté conectada.",
+      "NoControlasAEsteVilnacido": "No controlas a este vilnacido.",
+      "NameEstaFueraDeJuegoY": "{name} está fuera de juego y no puede enfrentarse a pruebas.",
+      "HasMarcadoLasTresCasillasDe": "Has marcado las tres casillas de tu herencia. Cede a tu impulso para volver a explorarla.",
+      "Prueba": "Prueba",
+      "LaVerguenzaLoImpide": "la vergüenza lo impide",
+      "ElMiedoLoImpide": "el miedo lo impide",
+      "ContraName": "Contra {name}",
+      "Name1ALaDificultad": "{name}: -1 a la dificultad",
+      "DonesAptitudesYEfectos": "Dones, aptitudes y efectos",
+      "ExplorarMiHerenciaMarcaUnaCasilla": "Explorar mi herencia: marca una casilla y suma el d12",
+      "PruebaNormal": "Prueba normal",
+      "Debil9": "Débil 9+",
+      "Normal6": "Normal 6+",
+      "Fuerte3": "Fuerte 3+",
+      "Oscuridad": "Oscuridad",
+      "TeAyuda": "Te ayuda",
+      "Nadie": "Nadie",
+      "TeEntorpece": "Te entorpece",
+      "OtraVentaja": "Otra ventaja",
+      "Ninguna": "Ninguna",
+      "Ventaja2": "Ventaja",
+      "Desventaja": "Desventaja",
+      "EntreVilnacidos": "Entre vilnacidos",
+      "No": "No",
+      "Enfrentamiento": "Enfrentamiento",
+      "Choque": "Choque",
+      "Enfoque": "Enfoque",
+      "AyudaVentajaYOtrosAjustes": "Ayuda, ventaja y otros ajustes",
+      "Desventaja2": "desventaja",
+      "ConP": ", con {p}",
+      "AyudaDeAyuda": "Ayuda de {ayuda}",
+      "SufrirP": "Sufrir {p}",
+      "ResisteSuImpulso": "Resiste su impulso",
+      "ReaccionDeP": "Reacción de {p}",
+      "DominaSuLadoOscuro": "Domina su lado oscuro",
+      "DebeCeder": "Debe ceder",
+      "NoResiste": "No resiste",
+      "VentajaRepetirElV": "Ventaja: repetir el {v}",
+      "GuardarOtroDificultad1ExitoY": "Guardar otro {dificultad}: +1 éxito y +1 complicación",
+      "MarcarNEnName": "Marcar {n} en {name}",
+      "MarcarNConArmaNormal": "Marcar {n}, con arma normal",
+      "GuardarPDosis": "Guardar {p} dosis",
+      "GastarUnExitoEnCurar": "Gastar un éxito en curar",
+      "DistraccionOscuraRepetirElD12": "Distracción oscura: repetir el d12",
+      "Defenderse": "Defenderse",
+      "Competir": "Competir",
+      "Exito": "éxito",
+      "Exitos2": "éxitos",
+      "Complicacion2": "complicación",
+      "ExploraSuHerencia": "Explora su herencia",
+      "FabricaEnsueno": "Fabrica ensueño",
+      "SinExito": "Sin éxito",
+      "BaseModretoDelRetoP": " ({base}{modReto} del reto{p})",
+      "DificultadDificultadP": "Dificultad {dificultad}{p}",
+      "VentajaX": "Ventaja: {x}",
+      "DesventajaX": "Desventaja: {x}",
+      "UnSoloDadoDEnfoqueResistes": "Un solo dado, d{enfoque}. Resistes si igualas o superas la dificultad.",
+      "LaOscuridadExigeUnaReaccion": "La Oscuridad exige una reacción",
+      "PReaccionDeEnfoquesDificultadP2": "{p}: reacción de {enfoques} ({dificultad}){p2}.",
+      "ReaccionarConP": "Reaccionar con {p}",
+      "UsarUnDon": "Usar un don",
+      "SuImpulsoDespierta": "Su impulso despierta",
+      "ParaResistirNecesitaUnaReaccionDe": "Para resistir necesita una reacción de voluntad ({n}).",
+      "AunNoTieneNingunaCasillaMarcada": "Aún no tiene ninguna casilla marcada: mantiene el control.",
+      "Resistir": "Resistir",
+      "NombreSeImponeYContraY2": "{nombre} se impone: {y} contra {y2}.",
+      "EmpateAX": "Empate a {x}.",
+      "EligeQueSufreNombre": "Elige qué sufre {nombre}.",
+      "LosDosPuedenInfligirUnEstado": "Los dos pueden infligir un estado o una herida.",
+      "LazoDeDeUnDadoPasa": "Lazo de {de}: un dado pasa a {valor}.",
+      "NameElDadoOscuroPasaDe": "{name}: el dado oscuro pasa de {antes} a {n}.",
+      "ObtieneNDosisRepartelasConEl": "Obtiene {n} dosis. Repártelas con el grupo.",
+      "SeleccionaLaFichaDelVilnacidoQue": "Selecciona la ficha del vilnacido que responde.",
+      "DefensaContraNombre": "Defensa contra {nombre}",
+      "EnfrentamientoConNombre": "Enfrentamiento con {nombre}",
+      "SeleccionaLaFichaDelVilnacidoQue2": "Selecciona la ficha del vilnacido que reacciona.",
+      "NameNoTieneDonesSinMarcar": "{name} no tiene dones sin marcar que le libren de esta reacción.",
+      "ReaccionarConUnDon": "Reaccionar con un don",
+      "NoHaceFaltaTirarLosQue": "No hace falta tirar. Los que reaccionan a un ataque físico solo sirven si lo es.",
+      "NameTraerloDeVueltaAlJuego": "{name}: traerlo de vuelta al juego",
+      "NameUnaHerida": "{name}: una herida",
+      "NoHayNadaQueCurar": "No hay nada que curar.",
+      "SeCuraUnaHerida": "se cura una herida",
+      "YaNoTieneP": "ya no tiene {p}",
+      "UsarTuLazoValor": "Usar tu lazo ({valor})",
+      "FinDeLosTurnos": "Fin de los turnos",
+      "TodosLosVilnacidosRenuncianAActuar": "Todos los vilnacidos renuncian a actuar.",
+      "SacaUn1LaOscuridadToma": "Saca un 1: la Oscuridad toma el control de los tentáculos.",
+      "SacaUnNSiguenASus": "Saca un {n}: siguen a sus órdenes."
+    },
+    "Datos": {
+      "_": {
+        "Vileborn": "Vileborn",
+        "ContraElSujetoElegido": "Contra el sujeto elegido",
+        "ElSujetoNotaQueHanInvadido": "El sujeto nota que han invadido su mente.",
+        "Fisico": "físico",
+        "ConElSujetoPresente": "Con el sujeto presente",
+        "ConElArmaDeSangre": "Con el arma de sangre",
+        "PruebasFisicasContraElSujeto": "Pruebas físicas contra el sujeto",
+        "LaOscuridadEligeReaparecesEnTu": "La Oscuridad elige: reapareces en tu próximo turno o en el lugar equivocado.",
+        "ElSujetoSufreUnaHerida": "El sujeto sufre una herida.",
+        "UnAliadoQueEligeLaOscuridad": "Un aliado que elige la Oscuridad sufre el efecto en tu lugar.",
+        "NoVaContraQuienTeHirio": "No va contra quien te hirió",
+        "AlAnimalLeOcurreAlgoMalo": "Al animal le ocurre algo malo",
+        "HayPlataOAceroPlateadoDe": "Hay plata o acero plateado de por medio",
+        "LaEstructuraQuedaInutilizadaYHiere": "La estructura queda inutilizada y hiere a quien esté dentro: los vilnacidos sufren una herida.",
+        "ElAreaSeVuelveTanSalvaje": "El área se vuelve tan salvaje que nadie puede vivir en ella.",
+        "UnRayoHiereAAlguienDe": "Un rayo hiere a alguien de la escena, a elección de la Oscuridad.",
+        "ElRecuerdoPasaAlObjetoY": "El recuerdo pasa al objeto y lo olvidas.",
+        "LaSufrisLosDos": "La sufrís los dos.",
+        "LaOscuridadEligeQuienLoSufre": "La Oscuridad elige quién lo sufre.",
+        "LaOscuridadEligeEnSecretoA": "La Oscuridad elige en secreto a un aliado, que tendrá desventaja en su próxima prueba.",
+        "ConservasUnRasgoDelAnimalY": "Conservas un rasgo del animal y sufres -1 en razón mientras esté marcado.",
+        "RompesElPacto": "Rompes el pacto",
+        "NoPuedesUsarTusMotivacionesMientras": "No puedes usar tus motivaciones mientras esté marcado.",
+        "LaOscuridadPuedeMentir": "La Oscuridad puede mentir.",
+        "LaOscuridadPuedeAcabarConLa": "La Oscuridad puede acabar con la ilusión en el peor momento.",
+        "TasarNegociarOCerrarContratos": "Tasar, negociar o cerrar contratos",
+        "AsuntosReligiosos": "Asuntos religiosos",
+        "RobarObjetosOAbrirCerraduras": "Robar objetos o abrir cerraduras",
+        "PoliticaOEtiqueta": "Política o etiqueta",
+        "GanarteLaConfianzaDeAlguien": "Ganarte la confianza de alguien",
+        "BuscarRecursosEnLaNaturaleza": "Buscar recursos en la naturaleza",
+        "AdrienArmineBastienCalvinDorianEmeric": "Adrien, Armine, Bastien, Calvin, Dorian, Émeric, Étienne, Florian, Gaelìr, Guillaume, Lambert, Lance, Lendric, Lucan, Maerik, Mathias, Mathan, Octave, Pascal, Ramiel, Sébastien, Théo, Tristan, Victor, Yvain, Zac",
+        "AdelithAmelineAngeliqueBrienneCamilleCle": "Adelith, Ameline, Angélique, Brienne, Camille, Clemence, Élara, Esmée, Gabrielle, Gwendel, Heloise, Isabelle, Jocelline, Léona, Lilibeth, Maëlle, Mélindra, Miriel, Patience, Rosande, Sabryn, Sibille, Therese, Violette",
+        "AdanAimarAmarantheAlarArdynBastionne": "Adan, Aimar, Amaranthe, Alar, Ardyn, Bastionne, Celeste, Corran, Danior, Elis, Eloen, Noir, Fleur, Gaelyn, Ilion, Jostan, Julnar, Lairith, Laëren, Léovan, Lior, Louvhan, Maelorn, Méliseth, Orwyn, Selvan"
+      },
+      "ENFOQUES": {
+        "fuerza": {
+          "label": "Fuerza",
+          "nota": "Fuerza bruta o furia"
+        },
+        "voluntad": {
+          "label": "Voluntad",
+          "nota": "Fuerza interior"
+        },
+        "influencia": {
+          "label": "Influencia",
+          "nota": "Persuasión y presencia"
+        },
+        "razon": {
+          "label": "Razón",
+          "nota": "Análisis y conocimiento"
+        },
+        "precision": {
+          "label": "Precisión",
+          "nota": "Cuidado y método"
+        },
+        "subterfugio": {
+          "label": "Subterfugio",
+          "nota": "Trampas y juego sucio"
+        }
+      },
+      "ESTADOS": {
+        "ansiedad": {
+          "label": "Ansiedad",
+          "nota": "-1 a razón, precisión y subterfugio"
+        },
+        "agotamiento": {
+          "label": "Agotamiento"
+        },
+        "verguenza": {
+          "label": "Vergüenza",
+          "nota": "Sin personalidad"
+        },
+        "miedo": {
+          "label": "Miedo",
+          "nota": "Sin entrenamiento"
+        },
+        "confusion": {
+          "label": "Confusión",
+          "nota": "Sin motivaciones"
+        },
+        "ira": {
+          "label": "Ira",
+          "nota": "Sin lazos"
+        }
+      },
+      "DIFICULTADES": {
+        "4": "Fácil",
+        "5": "Normal",
+        "6": "Difícil",
+        "7": "Muy difícil"
+      },
+      "OSCURIDAD": {
+        "3": "Fuerte",
+        "6": "Normal",
+        "9": "Débil"
+      },
+      "MEJORAS": {
+        "enfoque": "Enfoque",
+        "personalidad": "Personalidad",
+        "entrenamiento": "Entrenamiento",
+        "don": "Don"
+      },
+      "ACTOS": {
+        "0": "La Orden",
+        "1": "La cacería",
+        "2": "La Oscuridad"
+      },
+      "METODOS": {
+        "inhalado": {
+          "label": "Inhalado",
+          "nota": "Lento. No se puede usar durante los turnos."
+        },
+        "ingerido": {
+          "label": "Ingerido",
+          "nota": "Gasta la acción. Durante los turnos hace efecto al final de la escena."
+        },
+        "inyectado": {
+          "label": "Inyectado",
+          "nota": "Gasta la acción. Efecto inmediato, en ti o en un aliado."
+        }
+      },
+      "CATEGORIAS": {
+        "caido": {
+          "label": "Caído",
+          "plural": "Caídos"
+        },
+        "hada": {
+          "label": "Hada",
+          "plural": "Hadas",
+          "debilNota": "Hierro frío, al herirla"
+        },
+        "bestial": {
+          "label": "Bestial",
+          "plural": "Bestiales",
+          "debilNota": "Plata o acero plateado, al herirlo"
+        },
+        "maldito": {
+          "label": "Maldito",
+          "plural": "Malditos",
+          "debilNota": "Símbolos sagrados de alguien con fe"
+        },
+        "sombra": {
+          "label": "Sombra",
+          "plural": "Sombras"
+        },
+        "vampiro": {
+          "label": "Vampiro",
+          "plural": "Vampiros"
+        },
+        "horror": {
+          "label": "Horror del bosque",
+          "plural": "Horrores del bosque"
+        },
+        "otro": {
+          "label": "Reto",
+          "plural": "Otros retos"
+        }
+      },
+      "MATERIALES": {
+        "_": "Ninguno",
+        "plata": "Plata o acero plateado",
+        "hierro": "Hierro frío",
+        "verlume": "Verlume",
+        "sagrado": "Símbolo sagrado",
+        "fuego": "Fuego",
+        "salitre": "Salitre"
+      },
+      "TIPOS_ITEM": {
+        "trasfondo": "Trasfondo",
+        "herencia": "Herencia oscura",
+        "aptitud": "Aptitud",
+        "don": "Don"
+      },
+      "TIPOS_MOD": {
+        "bono": "Bonificador en pruebas",
+        "ventaja": "Ventaja en pruebas",
+        "desventaja": "Desventaja en pruebas",
+        "reaccion": "Bonificador en reacciones",
+        "tamano": "Aumenta el dado de un enfoque",
+        "ignora": "Ignora los efectos de un estado",
+        "inmune": "Inmune a un estado",
+        "bloquea": "Impide usar",
+        "absorbe": "Ignora las siguientes heridas",
+        "alivio": "Estado que acaba con la escena"
+      },
+      "DURACIONES": {
+        "siempre": "Siempre",
+        "escena": "Toda la escena",
+        "marca": "Mientras esté marcado",
+        "prueba": "La próxima prueba",
+        "uso": "Hasta gastarse"
+      },
+      "RIESGOS": {
+        "_": "Ninguno",
+        "uno": "1d6: con un 1",
+        "impar": "1d6: con impar",
+        "siempre": "Siempre",
+        "condicion": "Si ocurre algo"
+      },
+      "REGLAS_DON": {
+        "_": "Ninguna",
+        "curarHerida": "Cura una herida propia",
+        "curarAliado": "Cura una herida de un aliado",
+        "curarEstado": "Elimina un estado tuyo o de un aliado",
+        "segunda": "Evita quedar fuera de juego",
+        "elegirEnfoque": "Elige el enfoque que mejora",
+        "subrayar": "Subraya un rasgo de personalidad",
+        "repetirOscuro": "Repite el dado oscuro",
+        "tentaculos": "Criatura con 2d8"
+      },
+      "REGLAS_APTITUD": {
+        "_": "Ninguna",
+        "lazosDobles": "Usa cada lazo dos veces por acto",
+        "deberDoble": "Marca la aspiración para usar el deber otra vez"
+      },
+      "ENUNCIADO": {
+        "herida": "una herida",
+        "oscuridad": "herida o estado, a elección de la Oscuridad"
+      },
+      "PELIGRO": {
+        "0": "La herencia de alguien os salva: cambia uno de sus rasgos de personalidad.",
+        "1": "Alguien acude en vuestra ayuda y quedáis en deuda.",
+        "2": "Caéis en manos enemigas, con vida.",
+        "3": "Ocurre algo terrible mientras no estabais."
+      },
+      "ORIGENES": {
+        "0": "Un ritual luminario que salió mal",
+        "1": "El aura del sangreantigua más poderoso de Egas",
+        "2": "Un reflejo de lo peor del alma humana",
+        "3": "La maldición de unos herejes que aplastó el Imperio",
+        "4": "Un estado pasajero que sostiene una alianza de vilipendiados",
+        "5": "Un fenómeno cósmico causado por un cuerpo celeste",
+        "6": "Un experimento para crear vilnacidos",
+        "7": "Una consecuencia de lo que investiga la Orden",
+        "8": "Un pacto entre la Iglesia y los vilipendiados",
+        "9": "Un fenómeno natural, como una grieta tras un terremoto",
+        "10": "Un experimento fallido de las Lucernas",
+        "11": "El preludio de la llegada de la Antiaurelie"
+      },
+      "HERENCIAS": {
+        "cantasangre": {
+          "label": "Cantasangre",
+          "vinculo": "los vampiros",
+          "lema": "Sed de sangre y poderes de un linaje maldito.",
+          "impulso": "Beber sangre humana",
+          "personalidad": {
+            "0": "Seductor",
+            "1": "Impulsivo",
+            "2": "Feroz",
+            "3": "Amenazador",
+            "4": "Egocéntrico",
+            "5": "Atormentado",
+            "6": "Manipulador"
+          },
+          "entrenamiento": {
+            "3": "Destreza física",
+            "5": "Llamar la atención"
+          },
+          "marcas": {
+            "0": "La sed duerme.",
+            "1": "Una sed leve, fácil de ignorar.",
+            "2": "El olor de la sangre te inquieta y te distrae.",
+            "3": "Oyes latir cada corazón. Resistir es una lucha.",
+            "4": "La sed es insoportable. Apenas te contienes."
+          },
+          "dones": {
+            "0": {
+              "nombre": "Pulso revelador",
+              "texto": "Si el sujeto tiene pulso, sabes si dice la verdad durante la escena."
+            },
+            "1": {
+              "nombre": "El poder de la sangre",
+              "texto": "Usa tu turno para lograr un éxito automático en fuerza."
+            },
+            "2": {
+              "nombre": "Robo escarlata",
+              "texto": "Robas un secreto de la mente de un sujeto. La Oscuridad decide cuál."
+            },
+            "3": {
+              "nombre": "Sendero carmesí",
+              "texto": "Mientras esté marcado, sigues el rastro de un sujeto por su sangre, sin pruebas."
+            },
+            "4": {
+              "nombre": "Niebla roja",
+              "texto": "Te vuelves niebla: atraviesas rendijas o reaccionas a un ataque físico sin tirar."
+            },
+            "5": {
+              "nombre": "Seducción oscura",
+              "texto": "+1 en influencia contra un sujeto durante la escena. Con él presente, desventaja en precisión mientras esté marcado."
+            },
+            "6": {
+              "nombre": "Forja de sangre",
+              "texto": "Creas un arma con tu sangre: ventaja al usarla durante la escena."
+            },
+            "7": {
+              "nombre": "Precognición sanguínea",
+              "texto": "+1 en las pruebas físicas contra un sujeto durante la escena, pero desventaja en voluntad contra él."
+            },
+            "8": {
+              "nombre": "Arritmia",
+              "texto": "La próxima vez que actúe el sujeto, no pasa nada. No sirve si no le late el corazón."
+            }
+          }
+        },
+        "danzasombra": {
+          "label": "Danzasombra",
+          "vinculo": "las sombras",
+          "lema": "Las sombras le obedecen, y tienen hambre.",
+          "impulso": "Aterrorizar a los humanos",
+          "personalidad": {
+            "0": "Insensible",
+            "1": "Inquietante",
+            "2": "Vengativo",
+            "3": "Cauteloso",
+            "4": "Cruel",
+            "5": "Reservado",
+            "6": "Vigilante"
+          },
+          "entrenamiento": {
+            "0": "Intimidar",
+            "1": "Mimetizarse",
+            "2": "Ilusionismo",
+            "3": "Espionaje",
+            "4": "Autocontrol",
+            "5": "Confundir",
+            "6": "Aterrar"
+          },
+          "marcas": {
+            "0": "Las sombras están tranquilas.",
+            "1": "Un deseo leve de causar pánico, pasajero.",
+            "2": "Se agitan: necesitas propagar el miedo.",
+            "3": "Exigen su tributo. Te cuesta no aterrorizar.",
+            "4": "Su hambre es la tuya. El terror ajeno es fruta madura."
+          },
+          "dones": {
+            "0": {
+              "nombre": "Hambre sombría",
+              "texto": "Eliminas un estado tuyo o de un aliado y obtienes +1 en razón durante la escena."
+            },
+            "1": {
+              "nombre": "Toque helado",
+              "texto": "Enfrías un objeto o un área pequeña. Quien toque el objeto lo suelta o sufre una herida."
+            },
+            "2": {
+              "nombre": "Secretos oscuros",
+              "texto": "Las sombras te cuentan qué emociones impregnan el lugar."
+            },
+            "3": {
+              "nombre": "Pasajero oscuro",
+              "texto": "Un ser de oscuridad te ayuda en una acción o te hace un favor sencillo. Eliges su forma la primera vez."
+            },
+            "4": {
+              "nombre": "Reflejos de sombra",
+              "texto": "Superas una reacción de voluntad, razón o precisión sin tirar."
+            },
+            "5": {
+              "nombre": "Sendero sombrío",
+              "texto": "Entras en tu sombra y sales de otra que puedas ver."
+            },
+            "6": {
+              "nombre": "Tentáculos de oscuridad",
+              "texto": "Sombras vivas que luchan por ti con 2d8 durante la escena. Darles órdenes no gasta acción."
+            },
+            "7": {
+              "nombre": "Terrores de la noche",
+              "texto": "Los miedos de un sujeto cobran vida en su mente. La Oscuridad elige el efecto."
+            },
+            "8": {
+              "nombre": "Capa de sombras",
+              "texto": "Vuelves invisible a un sujeto hasta que llame la atención."
+            }
+          }
+        },
+        "hablamuertos": {
+          "label": "Hablamuertos",
+          "vinculo": "los caídos",
+          "lema": "Oye a los muertos, que nunca callan.",
+          "impulso": "Obedecer la voluntad de los espíritus",
+          "personalidad": {
+            "0": "Atormentado",
+            "1": "Retraído",
+            "2": "Empático",
+            "3": "Obsesionado",
+            "4": "Silencioso",
+            "5": "Visionario",
+            "6": "Cauteloso"
+          },
+          "entrenamiento": {
+            "0": "Exorcismos",
+            "1": "Escrituras sagradas",
+            "2": "Ritos funerarios",
+            "3": "Ocultismo",
+            "4": "Escuchar",
+            "5": "Interpretar presagios",
+            "6": "El más allá"
+          },
+          "marcas": {
+            "0": "Las voces callan.",
+            "1": "Oyes susurros débiles.",
+            "2": "Los fantasmas insisten. Cuesta ignorarlos.",
+            "3": "Los muertos gritan. Resistir exige un gran esfuerzo.",
+            "4": "Ya no distingues tu voluntad de la suya."
+          },
+          "dones": {
+            "0": {
+              "nombre": "Susurros cadavéricos",
+              "texto": "Haces una pregunta a un espíritu, que contesta con sinceridad."
+            },
+            "1": {
+              "nombre": "Presencia etérea",
+              "texto": "Un espíritu entorpece a un objetivo o mueve objetos pequeños hasta el final de tu próximo turno."
+            },
+            "2": {
+              "nombre": "Senda espectral",
+              "texto": "Te vuelves intangible: atraviesas un obstáculo o reaccionas a un ataque físico sin tirar. No puedes usar el rasgo subrayado mientras esté marcado."
+            },
+            "3": {
+              "nombre": "Hálito final",
+              "texto": "Revives los últimos momentos de un muerto, desde su punto de vista."
+            },
+            "4": {
+              "nombre": "Posesión",
+              "texto": "Un espíritu entra en ti: aumenta en uno el dado de un enfoque durante la escena, hasta d10."
+            },
+            "5": {
+              "nombre": "Segunda oportunidad",
+              "texto": "Evitas un efecto que te dejaría fuera de juego."
+            },
+            "6": {
+              "nombre": "El velo de la muerte",
+              "texto": "Infliges una herida a un objetivo visible."
+            },
+            "7": {
+              "nombre": "Corazón quieto",
+              "texto": "Mientras esté marcado, no necesitas comer, beber ni dormir y el agotamiento no te afecta."
+            },
+            "8": {
+              "nombre": "Martirio",
+              "texto": "Curas una herida de un aliado. Si estaba fuera de juego, vuelve."
+            }
+          }
+        },
+        "metamorfo": {
+          "label": "Metamorfo",
+          "vinculo": "los bestiales",
+          "lema": "Un depredador bajo la piel.",
+          "impulso": "Cazar humanos",
+          "personalidad": {
+            "0": "Salvaje",
+            "1": "Líder de la manada",
+            "2": "Violento",
+            "3": "Irritable",
+            "4": "Protector",
+            "5": "Independiente",
+            "6": "Rebelde"
+          },
+          "entrenamiento": {
+            "0": "Amenazar",
+            "1": "Rastrear",
+            "2": "Cazar",
+            "3": "Pelear",
+            "4": "Explorar",
+            "5": "Evitar obstáculos",
+            "6": "Emboscar"
+          },
+          "marcas": {
+            "0": "Tu depredador calla.",
+            "1": "Tus sentidos se afinan. El instinto susurra.",
+            "2": "Necesitas acechar. La gente empieza a parecer presa.",
+            "3": "Solo existís tu presa y tú.",
+            "4": "Todo el mundo te parece una presa."
+          },
+          "dones": {
+            "0": {
+              "nombre": "Forma salvaje",
+              "texto": "Durante la escena, +1 en fuerza y el agotamiento no te afecta."
+            },
+            "1": {
+              "nombre": "Sentido del peligro",
+              "texto": "La Oscuridad te da una pista sobre un peligro cercano y sabes si es un vilipendiado."
+            },
+            "2": {
+              "nombre": "Vista de depredador",
+              "texto": "Ves detalles incluso a oscuras: +1 en precisión durante la escena."
+            },
+            "3": {
+              "nombre": "Protector de la manada",
+              "texto": "Sufres una herida en lugar de un aliado. Durante la escena, +1 en voluntad y -1 en lo que no vaya contra quien te hirió, hasta derrotarlo."
+            },
+            "4": {
+              "nombre": "La voz del alfa",
+              "texto": "Calmas a un animal y te ayuda, incluso te defiende."
+            },
+            "5": {
+              "nombre": "Curación acelerada",
+              "texto": "Te curas una herida al instante."
+            },
+            "6": {
+              "nombre": "Movimiento excepcional",
+              "texto": "Mientras esté marcado, llegas a lugares inaccesibles moviéndote como una fiera."
+            },
+            "7": {
+              "nombre": "Instinto animal",
+              "texto": "Superas una reacción de fuerza, voluntad o precisión sin tirar."
+            },
+            "8": {
+              "nombre": "Piel de bestia",
+              "texto": "Las armas normales no te hieren durante la escena, pero la plata y el acero plateado te dan desventaja."
+            }
+          }
+        },
+        "morabosques": {
+          "label": "Morabosques",
+          "vinculo": "los horrores del bosque",
+          "lema": "La naturaleza herida habla por su boca.",
+          "impulso": "Destruir los símbolos de la civilización",
+          "personalidad": {
+            "0": "Primitivo",
+            "1": "Iracundo",
+            "2": "Instintivo",
+            "3": "Cariñoso",
+            "4": "Vulnerable",
+            "5": "Esquivo",
+            "6": "Sensible"
+          },
+          "entrenamiento": {
+            "0": "Herboristería",
+            "1": "Defender",
+            "2": "Destruir",
+            "3": "Recursos naturales",
+            "4": "Cuidar plantas",
+            "5": "Cuidar",
+            "6": "Encontrar refugio"
+          },
+          "marcas": {
+            "0": "Las obras humanas no te molestan.",
+            "1": "Los edificios te parecen un insulto sutil.",
+            "2": "Quieres derribarlas, y cuesta resistirse.",
+            "3": "Cada construcción es una herida en la tierra.",
+            "4": "Ansías borrar todo rastro de civilización."
+          },
+          "dones": {
+            "0": {
+              "nombre": "Raíces profundas",
+              "texto": "Durante la escena, ventaja en voluntad y la ansiedad no te afecta, pero -1 en fuerza."
+            },
+            "1": {
+              "nombre": "Hálito vigorizante",
+              "texto": "Purificas un área pequeña de toxinas y venenos."
+            },
+            "2": {
+              "nombre": "Piel de roble",
+              "texto": "Ignoras las siguientes 2 heridas que sufras."
+            },
+            "3": {
+              "nombre": "Columnas de la tierra",
+              "texto": "Haces brotar plantas que refuerzan o debilitan un edificio."
+            },
+            "4": {
+              "nombre": "Floración exuberante",
+              "texto": "Haces florecer un lugar en un momento, incluso sin sol."
+            },
+            "5": {
+              "nombre": "Zancada firme",
+              "texto": "Mientras esté marcado, te mueves sin esfuerzo por cualquier terreno natural."
+            },
+            "6": {
+              "nombre": "Ira de la tierra",
+              "texto": "Usa tu turno para atacar con los elementos: éxito automático en fuerza."
+            },
+            "7": {
+              "nombre": "Poder de las montañas",
+              "texto": "Durante la escena, +1 en fuerza y el agotamiento no te afecta."
+            },
+            "8": {
+              "nombre": "Eco primordial",
+              "texto": "Un lugar natural te muestra su estado y te da una pista de lo que ocurre en él."
+            }
+          }
+        },
+        "siembrarruina": {
+          "label": "Siembrarruina",
+          "vinculo": "los malditos",
+          "lema": "Ve venir la desgracia, y puede guiarla.",
+          "impulso": "Guiar a los demás hacia la desgracia",
+          "personalidad": {
+            "0": "Resentido",
+            "1": "Vengativo",
+            "2": "Siniestro",
+            "3": "Fatalista",
+            "4": "Perturbado",
+            "5": "Ambiguo",
+            "6": "Impasible"
+          },
+          "entrenamiento": {
+            "0": "Quiromancia",
+            "1": "Interpretación",
+            "2": "Rituales prohibidos",
+            "3": "Distanciarse",
+            "4": "Manipular",
+            "5": "Corromper",
+            "6": "Sexto sentido"
+          },
+          "marcas": {
+            "0": "Sientes el infortunio, pero lejos.",
+            "1": "Percibes cómo podrían fracasar los demás.",
+            "2": "Ves los caminos a la ruina. Tienta empujar.",
+            "3": "Ves los hilos sobre quienes te rodean.",
+            "4": "Deseas ver desmoronarse el mundo."
+          },
+          "dones": {
+            "0": {
+              "nombre": "Presagios oscuros",
+              "texto": "La Oscuridad te muestra la amenaza más inminente para un sujeto."
+            },
+            "1": {
+              "nombre": "Destino cruel",
+              "texto": "Durante la escena, aumenta en uno el dado de un enfoque, hasta d10."
+            },
+            "2": {
+              "nombre": "Cielos hostiles",
+              "texto": "Empeoras el clima de un área con niebla, lluvia o viento."
+            },
+            "3": {
+              "nombre": "Distracción oscura",
+              "texto": "Tras ver el dado oscuro, obligas a repetirlo. Si sale más alto, además sufres una herida."
+            },
+            "4": {
+              "nombre": "Ecos de infortunio",
+              "texto": "Un sujeto sufre contratiempos durante la escena y tienes ventaja en subterfugio contra él."
+            },
+            "5": {
+              "nombre": "Grabar pensamientos",
+              "texto": "Guardas un recuerdo en un objeto pequeño, bebida o comida. Lo percibe quien lo toque o lo ingiera primero."
+            },
+            "6": {
+              "nombre": "Bendición funesta",
+              "texto": "Te infliges una herida, pero la sufre el objetivo en tu lugar."
+            },
+            "7": {
+              "nombre": "Espejo de desgracias",
+              "texto": "Pasas a otro sujeto una herida, estado o efecto que acaba de sufrir un aliado."
+            },
+            "8": {
+              "nombre": "Sueño profético",
+              "texto": "Pides una visión sobre un tema y sueñas algo significativo."
+            }
+          }
+        },
+        "tejesuertes": {
+          "label": "Tejesuertes",
+          "vinculo": "las hadas",
+          "lema": "Juega con el azar, y el azar con él.",
+          "impulso": "Apostar tu destino o el de los tuyos",
+          "personalidad": {
+            "0": "Extravagante",
+            "1": "Temerario",
+            "2": "Impredecible",
+            "3": "Burlón",
+            "4": "Imprudente",
+            "5": "Juguetón",
+            "6": "Provocativo"
+          },
+          "entrenamiento": {
+            "0": "Arriesgarse",
+            "1": "Adivinar",
+            "2": "Distraer",
+            "3": "Mentir",
+            "4": "Explotar la situación",
+            "5": "Confundir",
+            "6": "Apostar"
+          },
+          "marcas": {
+            "0": "La tentación de apostar no te molesta.",
+            "1": "La emoción del riesgo te cruza la mente.",
+            "2": "Ves ocasiones de precipitarte, y tientan.",
+            "3": "Todo es una apuesta en potencia.",
+            "4": "Jugar con la vida y la muerte es irresistible."
+          },
+          "dones": {
+            "0": {
+              "nombre": "Destello del destino",
+              "texto": "Ventaja en una prueba a tu elección."
+            },
+            "1": {
+              "nombre": "Paradoja encantada",
+              "texto": "Alteras un instante las leyes físicas: caes despacio, cabes por un hueco o mueves algo muy pesado."
+            },
+            "2": {
+              "nombre": "Forma engañosa",
+              "texto": "Durante la escena eres un animal pequeño. Vuelves a tu forma cuando quieras.",
+              "riesgo": {
+                "tarde": "Volver a tu forma"
+              }
+            },
+            "3": {
+              "nombre": "Voces engañosas",
+              "texto": "Unos sonidos distraen al objetivo: +1 en precisión contra él durante la escena. Sufres agotamiento hasta que acabe."
+            },
+            "4": {
+              "nombre": "Pacto feérico",
+              "texto": "Sellas un trato. Si la otra parte lo rompe, lo sabes y sufre una herida. Si lo rompes tú, la sufres tú."
+            },
+            "5": {
+              "nombre": "Libertinaje perverso",
+              "texto": "Durante la escena, ventaja en subterfugio e inmunidad a la vergüenza."
+            },
+            "6": {
+              "nombre": "Espejo arcano",
+              "texto": "Durante la escena tienes el aspecto de alguien a quien hayas visto."
+            },
+            "7": {
+              "nombre": "Secretos y mentiras",
+              "texto": "Sabes el verdadero nombre de un sujeto y si es quien dice ser."
+            },
+            "8": {
+              "nombre": "El oro de los tontos",
+              "texto": "Durante la escena, un objeto parece mucho más o mucho menos valioso."
+            }
+          }
+        }
+      },
+      "DIARIOS": {
+        "0": {
+          "0": "Manual: el juego en diez páginas"
+        },
+        "1": {
+          "0": "Manual: personajes"
+        },
+        "2": {
+          "0": "Manual: cómo jugar"
+        },
+        "3": {
+          "0": "Manual: el mundo de Egas"
+        },
+        "4": {
+          "0": "Manual: campañas"
+        },
+        "5": {
+          "0": "Manual: retos"
+        }
+      },
+      "TRASFONDOS": {
+        "burgues": {
+          "label": "Burgués",
+          "lema": "Hijo de artesanos o estudiosos, con educación y algo que perder.",
+          "personalidad": {
+            "0": "Estudioso",
+            "1": "Reflexivo",
+            "2": "Centrado",
+            "3": "Ambicioso",
+            "4": "Sabelotodo",
+            "5": "Audaz",
+            "6": "Ingenioso"
+          },
+          "entrenamiento": {
+            "0": "Alquimia",
+            "1": "Estrategia",
+            "2": "Reparación",
+            "3": "Medicina",
+            "4": "Tasación",
+            "5": "Prevención",
+            "6": "Artesanía"
+          },
+          "aptitudes": {
+            "0": {
+              "nombre": "Exprimirse el cerebro",
+              "texto": "Sufre confusión para lograr un éxito en razón sin prueba. Gasta la acción."
+            },
+            "1": {
+              "nombre": "Quid pro quo",
+              "texto": "Obtienes un favor de alguien sin prueba. Tira 1d6 para saber quién queda en deuda.",
+              "tirada": {
+                "par": "Te devuelve una deuda que tenía contigo.",
+                "impar": "Ahora le debes un favor."
+              }
+            },
+            "2": {
+              "nombre": "Instinto para los negocios",
+              "texto": "Ventaja al tasar bienes, negociar o cerrar contratos."
+            },
+            "3": {
+              "nombre": "Mente aguda",
+              "texto": "+1 a tus reacciones de razón."
+            }
+          }
+        },
+        "creyente": {
+          "label": "Creyente",
+          "lema": "Criado en la fe, entre la disciplina y el dogma.",
+          "personalidad": {
+            "0": "Inquebrantable",
+            "1": "Dogmático",
+            "2": "Fervoroso",
+            "3": "Compasivo",
+            "4": "Intransigente",
+            "5": "Inquisitivo",
+            "6": "Contemplativo"
+          },
+          "entrenamiento": {
+            "0": "Predicar",
+            "1": "Sanar",
+            "2": "Escrituras sagradas",
+            "3": "Escuchar",
+            "4": "Inspirar",
+            "5": "Proteger",
+            "6": "Consolar"
+          },
+          "aptitudes": {
+            "0": {
+              "nombre": "Acto de contrición",
+              "texto": "Sufre vergüenza para lograr un éxito en voluntad sin tirar. Gasta la acción."
+            },
+            "1": {
+              "nombre": "Experto en doctrina",
+              "texto": "Ventaja en las pruebas sobre asuntos religiosos."
+            },
+            "2": {
+              "nombre": "Disciplina rígida",
+              "texto": "El miedo se marca, pero no te afecta."
+            },
+            "3": {
+              "nombre": "El deber es lo primero",
+              "texto": "Con el deber ya marcado, puedes marcar la aspiración para usar el deber otra vez."
+            }
+          }
+        },
+        "delincuente": {
+          "label": "Delincuente",
+          "lema": "Creció al margen de la ley, con astucia y sangre fría.",
+          "personalidad": {
+            "0": "Persuasivo",
+            "1": "Codicioso",
+            "2": "Leal al grupo",
+            "3": "Astuto",
+            "4": "Oportunista",
+            "5": "Sospechoso",
+            "6": "Tramposo"
+          },
+          "entrenamiento": {
+            "0": "Esconderse",
+            "1": "Cuchillos",
+            "2": "Carterista",
+            "3": "Abrir cerraduras",
+            "4": "Espiar",
+            "5": "Mentir",
+            "6": "Cazar"
+          },
+          "aptitudes": {
+            "0": {
+              "nombre": "Sed de libertad",
+              "texto": "Pregunta a la Oscuridad cuál es la forma más rápida de escapar o soltarte. Responde con sinceridad."
+            },
+            "1": {
+              "nombre": "Manos de seda",
+              "texto": "Ventaja al robar objetos o abrir cerraduras."
+            },
+            "2": {
+              "nombre": "Moral flexible",
+              "texto": "Si vas a sufrir vergüenza, tira 1d6: con un par, no la sufres."
+            },
+            "3": {
+              "nombre": "Vigila tu espalda",
+              "texto": "+1 a tus reacciones de subterfugio y precisión."
+            }
+          }
+        },
+        "huerfano": {
+          "label": "Huérfano",
+          "lema": "Sin familia, aprendió pronto a valerse por sí mismo.",
+          "personalidad": {
+            "0": "Cauteloso",
+            "1": "Ingenioso",
+            "2": "Oportunista",
+            "3": "Astuto",
+            "4": "Distante",
+            "5": "Cínico",
+            "6": "Valiente"
+          },
+          "entrenamiento": {
+            "0": "Robar",
+            "1": "Moverse en las calles",
+            "2": "Engañar",
+            "3": "Encontrar refugio",
+            "4": "Escabullirse",
+            "5": "Alerta",
+            "6": "Ataque sorpresa"
+          },
+          "aptitudes": {
+            "0": {
+              "nombre": "Tiempos desesperados",
+              "texto": "Sufre vergüenza para lograr un éxito en subterfugio. Gasta la acción."
+            },
+            "1": {
+              "nombre": "Apretar los dientes",
+              "texto": "El agotamiento se marca, pero no te afecta."
+            },
+            "2": {
+              "nombre": "En busca de una familia",
+              "texto": "Puedes usar tus lazos dos veces por acto."
+            },
+            "3": {
+              "nombre": "Siempre al límite",
+              "texto": "Sufre ansiedad para lograr un éxito en precisión sin tirar. Gasta la acción."
+            }
+          }
+        },
+        "noble": {
+          "label": "Noble",
+          "lema": "Conoce la corte, sus intrigas y el peso del poder.",
+          "personalidad": {
+            "0": "Arrogante",
+            "1": "Autoritario",
+            "2": "Previsor",
+            "3": "Calculador",
+            "4": "Refinado",
+            "5": "Encantador",
+            "6": "Leal"
+          },
+          "entrenamiento": {
+            "0": "Mando",
+            "1": "Etiqueta",
+            "2": "Duelo",
+            "3": "Táctica",
+            "4": "Diplomacia",
+            "5": "Heráldica",
+            "6": "Arte"
+          },
+          "aptitudes": {
+            "0": {
+              "nombre": "¡¿Cómo se atreve?!",
+              "texto": "Sufre ira para lograr un éxito en influencia sin tirar. Gasta la acción."
+            },
+            "1": {
+              "nombre": "Cuida tus modales",
+              "texto": "Ventaja en las pruebas de política o etiqueta."
+            },
+            "2": {
+              "nombre": "Linaje prestigioso",
+              "texto": "Revela tu apellido a alguien y tira 1d6 para ver cómo reacciona.",
+              "tirada": {
+                "par": "Te respeta y actúa en consecuencia.",
+                "impar": "Te desdeña y actúa en consecuencia."
+              }
+            },
+            "3": {
+              "nombre": "Disciplina militar",
+              "texto": "Si vas a sufrir confusión, tira 1d6: con un par, no la sufres."
+            }
+          }
+        },
+        "nomada": {
+          "label": "Nómada",
+          "lema": "Su hogar es el camino y la gente con la que viaja.",
+          "personalidad": {
+            "0": "Sociable",
+            "1": "Curioso",
+            "2": "Observador",
+            "3": "Flexible",
+            "4": "Espíritu libre",
+            "5": "Pragmático",
+            "6": "Empático"
+          },
+          "entrenamiento": {
+            "0": "Explorar",
+            "1": "Entretener",
+            "2": "Recopilar información",
+            "3": "Tradiciones locales",
+            "4": "Mediar",
+            "5": "Sobrevivir",
+            "6": "Viajar"
+          },
+          "aptitudes": {
+            "0": {
+              "nombre": "Historias de la carretera",
+              "texto": "Revela un rumor sobre un lugar, un tema o un suceso. La Oscuridad tira 1d6 en secreto para saber si es cierto.",
+              "tirada": {
+                "par": "El rumor es verdadero.",
+                "impar": "El rumor es falso."
+              }
+            },
+            "1": {
+              "nombre": "Persona de confianza",
+              "texto": "Ventaja para ganarte la confianza de alguien."
+            },
+            "2": {
+              "nombre": "Corazón alegre",
+              "texto": "Si vas a sufrir ansiedad, tira 1d6: con un par, no la sufres."
+            },
+            "3": {
+              "nombre": "Refugio seguro",
+              "texto": "Pregunta si un lugar es seguro para el grupo. La Oscuridad contesta con sinceridad: sí, no, o sí y no."
+            }
+          }
+        },
+        "plebeyo": {
+          "label": "Plebeyo",
+          "lema": "Se crio en la pobreza y trabaja duro desde niño.",
+          "personalidad": {
+            "0": "Generoso",
+            "1": "Cauteloso",
+            "2": "Precavido",
+            "3": "Rebelde",
+            "4": "Optimista",
+            "5": "De buen corazón",
+            "6": "Terco"
+          },
+          "entrenamiento": {
+            "0": "Resistencia",
+            "1": "Folclore",
+            "2": "Evitar peligros",
+            "3": "Improvisación",
+            "4": "Pelea",
+            "5": "Pasar desapercibido",
+            "6": "Orientación"
+          },
+          "aptitudes": {
+            "0": {
+              "nombre": "El trabajo duro da resultados",
+              "texto": "Sufre agotamiento para lograr un éxito en voluntad sin prueba. Gasta la acción."
+            },
+            "1": {
+              "nombre": "Los frutos de la tierra",
+              "texto": "Ventaja para encontrar recursos útiles en la naturaleza."
+            },
+            "2": {
+              "nombre": "¡Te ayudaré!",
+              "texto": "Si superas una reacción, puedes sufrir el efecto en lugar de un vilnacido que la haya fallado."
+            },
+            "3": {
+              "nombre": "Hombros fuertes",
+              "texto": "Si vas a sufrir agotamiento, tira 1d6: con un par, no lo sufres."
+            }
+          }
+        }
+      },
+      "DISTINTIVOS": {
+        "Rasgos físicos": {
+          "0": "Un mechón de otro color",
+          "1": "Un ligero bizqueo al concentrarse",
+          "2": "Cicatrices finas en las manos, como arañazos",
+          "3": "Ojos de un tono muy vivo o muy profundo",
+          "4": "Un diente partido y una sonrisa única",
+          "5": "Un tatuaje pequeño sin terminar"
+        },
+        "Gestos": {
+          "0": "Murmura para sí cuando piensa",
+          "1": "Toca un objeto que siempre lleva encima",
+          "2": "Hace crujir los dedos si está nervioso",
+          "3": "Camina de forma algo asimétrica",
+          "4": "Una sonrisa misteriosa, incluso a destiempo",
+          "5": "Se enreda un mechón entre los dedos"
+        },
+        "Hábitos del habla": {
+          "0": "Una risa contagiosa",
+          "1": "Pone apodos a todo el mundo",
+          "2": "Un acento difícil de ubicar",
+          "3": "Repite una frase como un mantra",
+          "4": "Una voz más grave o aguda de lo esperado",
+          "5": "Se detiene a mitad de frase para pensar"
+        }
+      },
+      "SUCESOS": {
+        "El mundo fuera de la Orden": {
+          "0": "Alguien de tu pasado quiere matarte",
+          "1": "Llevas un símbolo prohibido",
+          "2": "Te ofrecieron escapar justo antes del reclutamiento",
+          "3": "Debías algo que nunca habrías podido pagar",
+          "4": "Alguien te cree un presagio, bueno o malo",
+          "5": "Conoces historias de un lugar ligado a tu herencia"
+        },
+        "La Orden del Crepúsculo": {
+          "0": "Tienes un pariente en la Orden",
+          "1": "Viste algo que no debías",
+          "2": "Alguien de la Orden sabe un secreto tuyo",
+          "3": "Un mentor espera muchísimo de ti",
+          "4": "Rompiste una regla y temes las consecuencias",
+          "5": "Te une algo a un lugar secreto de la Orden"
+        },
+        "Vínculos entre vilnacidos": {
+          "0": "Conocías a otro vilnacido antes de la Orden",
+          "1": "Salvaste la vida a otro, y no lo sabe",
+          "2": "Otro te ayudó a ocultar un secreto",
+          "3": "Compartes con otro la misma profecía",
+          "4": "Soñaste con otro antes de conocerlo",
+          "5": "Tú y otro jurasteis callar algo terrible"
+        }
+      }
+    }
   }
 }

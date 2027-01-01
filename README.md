@@ -22,6 +22,8 @@ https://github.com/elfonochasis/foundryvtt_vileborn/releases/latest/download/sys
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_vileborn/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 Sigue la composición de la hoja oficial: la figura en el centro, los enfoques en arco, personalidad y entrenamiento en el anillo y la herencia bajo la línea del suelo. La tinta de tu herencia entra por los bordes con cada casilla que marcas y se retira cuando cedes a tu impulso. Las decisiones están en [`DESIGN.md`](DESIGN.md).
@@ -82,6 +84,10 @@ El sistema no reparte las ilustraciones ni los textos del libro. Si tienes el PD
 - **Una dosis al empezar cada misión** (segundo acto): la recibe quien no tenga ninguna.
 - **Piel de roble** dura hasta gastar las dos heridas, porque el manual no pone otro límite.
 - **Personajes pregenerados:** el manual anuncia siete, pero solo trae las estadísticas de Raphaël.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_vileborn/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 

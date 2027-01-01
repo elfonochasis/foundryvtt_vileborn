@@ -1,13 +1,14 @@
 /** Tarjetas de chat, diálogos y utilidades comunes. */
 import { ID, RUTA } from "./config.mjs";
 import { aplicarModo } from "./modos.mjs";
+import { t } from "./i18n.mjs";
 
 export const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 export const pintar = (plantilla, datos) => foundry.applications.handlebars.renderTemplate(`${RUTA}/templates/${plantilla}.hbs`, datos);
 export const tira = async formula => new Roll(String(formula)).evaluate();
 export const caras = r => r.dice.flatMap(d => d.results.map(x => x.result));
 /** Sin actor habla la Oscuridad, no el token que tenga seleccionado. */
-export const hablante = actor => (actor ? ChatMessage.getSpeaker({ actor }) : { alias: "La Oscuridad" });
+export const hablante = actor => (actor ? ChatMessage.getSpeaker({ actor }) : { alias: t("vileborn.UI.LaOscuridad") });
 /** Pone en fila los cambios sobre un mismo dato: dos a la vez se pisarían. */
 const colas = new Map();
 export function enCola(clave, f) { const p = (colas.get(clave) ?? Promise.resolve()).catch(() => {}).then(f); colas.set(clave, p); return p; }
@@ -51,7 +52,7 @@ export async function pregunta({ titulo, contenido, ok = "Aceptar", icono = "fa-
 }
 export const confirma = (titulo, texto) => foundry.applications.api.DialogV2.confirm({ window: { title: titulo }, classes: [ID, "vb-dialogo"], rejectClose: false, content: `<p>${texto}</p>` });
 export async function elegirVilnacido(titulo, { lista = vilnacidos(), texto = "" } = {}) {
-  if (!lista.length) return void ui.notifications.warn("No hay vilnacidos que elegir.");
+  if (!lista.length) return void ui.notifications.warn(t("vileborn.UI.NoHayVilnacidosQueElegir"));
   if (lista.length === 1) return lista[0];
   const v = await pregunta({ titulo, contenido: `${texto ? `<p>${texto}</p>` : ""}${fichas("a", Object.fromEntries(lista.map(a => [a.uuid, a.name])), lista[0].uuid, { clase: "vb-largas" })}` });
   return v ? fromUuidSync(v.a) : null;
@@ -61,7 +62,7 @@ export async function elegirVilnacido(titulo, { lista = vilnacidos(), texto = ""
 export const DELEGADO = {};
 export async function delegar(que, datos) {
   if (game.user === game.users.activeGM) return DELEGADO[que](datos);
-  if (!game.users.activeGM) return void ui.notifications.warn("Hace falta que la Oscuridad esté conectada.");
+  if (!game.users.activeGM) return void ui.notifications.warn(t("vileborn.UI.HaceFaltaQueLaOscuridadEste"));
   game.socket.emit(`system.${ID}`, { que, datos }); return true;
 }
 export const alRecibir = m => { if (game.user === game.users.activeGM && Object.hasOwn(DELEGADO, m?.que)) return DELEGADO[m.que](m.datos ?? {}); };

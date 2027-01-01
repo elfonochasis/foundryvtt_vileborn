@@ -7,13 +7,14 @@ import { HERENCIAS } from "./herencias.mjs";
 import { TRASFONDOS } from "./trasfondos.mjs";
 import { CARPETA, deFabrica, retratoDe } from "./laminas.mjs";
 import { casilla, campo, pregunta } from "./tarjetas.mjs";
+import { t, registraDatos } from "./i18n.mjs";
 export const PAGINAS = 267;
 /** Caras que no están arriba del todo: centro x, centro y y lado, en tanto por uno del ancho, el alto y el alto. */
 const CARAS = { caido: [.56, .15, .2], bestial: [.6, .3, .42], sombra: [.5, .17, .34] };
 /** Diarios: [título, primera y última página del PDF, solo Oscuridad]. */
 export const DIARIOS = [["Manual: el juego en diez páginas", 8, 21, false], ["Manual: personajes", 22, 91, false], ["Manual: cómo jugar", 92, 143, false], ["Manual: el mundo de Egas", 144, 177, false], ["Manual: campañas", 178, 211, true], ["Manual: retos", 212, 263, true]];
 const lienzo = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.round(w), height: Math.round(h) });
-const webp = (c, nombre, q = 0.84) => new Promise((si, no) => c.toBlob(b => (b ? si(new File([b], `${nombre}.webp`, { type: "image/webp" })) : no(new Error(`No se pudo crear ${nombre}.`))), "image/webp", q));
+const webp = (c, nombre, q = 0.84) => new Promise((si, no) => c.toBlob(b => (b ? si(new File([b], `${nombre}.webp`, { type: "image/webp" })) : no(new Error(t("vileborn.UI.NoSePudoCrearNombre", { nombre })))), "image/webp", q));
 
 /** Imágenes incrustadas en una página, con su transparencia. */
 export async function imagenesDe(lib, p) {
@@ -69,25 +70,25 @@ export async function sacarLaminas(lib, pdf, guarda, paso = () => {}) {
 }
 
 export async function importarManual() {
-  const v = await pregunta({ titulo: "Importar de tu manual", ok: "Importar", icono: "fa-solid fa-book-open", ancho: 480, contenido: `<p>Elige tu PDF del Manual Básico de Vileborn. Se lee en este ordenador y se guarda en tu carpeta de datos.</p>${campo("Archivo PDF", `<input type="file" name="pdf" accept="application/pdf">`)}
-    ${casilla("laminas", "Ilustraciones: herencias, vilipendiados y trasfondos", true)}${casilla("jugadores", "Reglas y mundo de Egas, como diarios para todos")}${casilla("secretos", "Campañas y retos, como diarios para la Oscuridad")}` });
+  const v = await pregunta({ titulo: t("vileborn.UI.ImportarDeTuManual"), ok: "Importar", icono: "fa-solid fa-book-open", ancho: 480, contenido: `<p>${t("vileborn.UI.EligeTuPdfDelManualBasico")}</p>${campo(t("vileborn.UI.ArchivoPdf"), `<input type="file" name="pdf" accept="application/pdf">`)}
+    ${casilla("laminas", t("vileborn.UI.IlustracionesHerenciasVilipendiadosYTras"), true)}${casilla("jugadores", t("vileborn.UI.ReglasYMundoDeEgasComo"))}${casilla("secretos", t("vileborn.UI.CampanasYRetosComoDiariosPara"))}` });
   if (!(v?.pdf instanceof File) || !v.pdf.size) return;
   const lib = await import("../lib/pdfjs/pdf.min.mjs"); lib.GlobalWorkerOptions.workerSrc = new URL("../lib/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
-  const url = URL.createObjectURL(v.pdf), tarea = lib.getDocument({ url, verbosity: 0 }), FP = foundry.applications.apps.FilePicker.implementation, barra = ui.notifications.info("Abriendo el manual", { progress: true });
+  const url = URL.createObjectURL(v.pdf), tarea = lib.getDocument({ url, verbosity: 0 }), FP = foundry.applications.apps.FilePicker.implementation, barra = ui.notifications.info(t("vileborn.UI.AbriendoElManual"), { progress: true });
   const diarios = DIARIOS.filter(([, , , s]) => (s ? v.secretos : v.jugadores)), total = (v.laminas ? 22 : 0) + diarios.reduce((s, [, a, b]) => s + b - a + 1, 0); let n = 0;
   const paso = message => barra.update?.({ pct: Math.min(1, ++n / Math.max(1, total)), message });
   try {
     const pdf = await tarea.promise;
-    if (pdf.numPages !== PAGINAS) return void ui.notifications.warn(`${v.pdf.name} no parece el Manual Básico: se esperaban ${PAGINAS} páginas y tiene ${pdf.numPages}.`);
+    if (pdf.numPages !== PAGINAS) return void ui.notifications.warn(t("vileborn.UI.NameNoPareceElManualBasico", { name: v.pdf.name, PAGINAS, numPages: pdf.numPages }));
     await FP.createDirectory("data", CARPETA).catch(() => { /* ya existe */ });
-    const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(`No se pudo guardar ${f.name}. Comprueba que tu usuario puede subir archivos.`); return r.path; };
+    const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(t("vileborn.UI.NoSePudoGuardarNameComprueba", { name: f.name })); return r.path; };
     if (v.laminas) { const hechas = []; await sacarLaminas(lib, pdf, async (c, nombre) => { await sube(await webp(c, nombre)); hechas.push(nombre); }, paso); await game.settings.set(ID, "laminas", hechas); await vestir(); }
     for (const [titulo, a, b, secreto] of diarios) {
       const pages = [];
-      for (let i = a; i <= b; i++) { const p = await pdf.getPage(i), vista = p.getViewport({ scale: 2.4 }), c = lienzo(vista.width, vista.height); await p.render({ canvasContext: c.getContext("2d"), canvas: c, viewport: vista }).promise; p.cleanup(); pages.push({ name: `Página ${i}`, type: "image", src: await sube(await webp(c, `pag-${String(i).padStart(3, "0")}`, .8)), title: { show: false }, sort: i * 1000 }); paso(titulo); }
+      for (let i = a; i <= b; i++) { const p = await pdf.getPage(i), vista = p.getViewport({ scale: 2.4 }), c = lienzo(vista.width, vista.height); await p.render({ canvasContext: c.getContext("2d"), canvas: c, viewport: vista }).promise; p.cleanup(); pages.push({ name: t("vileborn.UI.PaginaI", { i }), type: "image", src: await sube(await webp(c, `pag-${String(i).padStart(3, "0")}`, .8)), title: { show: false }, sort: i * 1000 }); paso(titulo); }
       await JournalEntry.implementation.create({ name: titulo, pages, ownership: { default: secreto ? 0 : 2 } });
     }
-    ui.notifications.info("Manual importado.");
+    ui.notifications.info(t("vileborn.UI.ManualImportado"));
   } catch (err) { console.error("Vileborn |", err); ui.notifications.error(err.message); }
   finally { ui.notifications.remove?.(barra); await tarea.destroy(); URL.revokeObjectURL(url); }
 }
@@ -101,3 +102,5 @@ export async function buscarLaminas() {
   const b = await foundry.applications.apps.FilePicker.implementation.browse("data", CARPETA).catch(() => null), ya = (b?.files ?? []).map(f => decodeURIComponent(f.split("/").pop()).replace(/\.webp$/, "")).filter(n => /^(her|cara|cat|tras)-/.test(n));
   if (ya.length) { await game.settings.set(ID, "laminas", ya); await vestir(); }
 }
+
+registraDatos({ DIARIOS });

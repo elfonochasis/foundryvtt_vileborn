@@ -8,13 +8,14 @@ import { medirMarea } from "./hojas.mjs";
 import { completarLazos } from "./actor.mjs";
 import { tira } from "./tarjetas.mjs";
 import { hay, lamina, retratoDe } from "./laminas.mjs";
+import { t as tr } from "./i18n.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const uno = async l => l[(await tira(`1d${l.length}`)).total - 1];
 
 export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, o = {}) { super(o); this.actor = actor; this.e = { paso: 0, trasfondo: "", aptitud: null, herencia: "", don: null, pT: "", eT: "", pH: "", eH: "", libre: false, sube: [], nombre: /^(vilnacido|nuevo|new|actor)/i.test(actor.name) ? "" : actor.name, rasgo: "", suceso: "", lema: "" }; }
   static DEFAULT_OPTIONS = {
-    id: "vileborn-creacion", classes: [C.ID, "vb-hoja", "vb-creacion"], position: { width: 920, height: 860 }, window: { title: "Crear vilnacido", icon: "fa-solid fa-moon", resizable: true },
+    id: "vileborn-creacion", classes: [C.ID, "vb-hoja", "vb-creacion"], position: { width: 920, height: 860 }, window: { title: "vileborn.UI.CrearVilnacido", icon: "fa-solid fa-moon", resizable: true },
     actions: {
       paso(ev, el) { this.e.paso = Number(el.dataset.n); return this.render(); },
       elige(ev, el) { return this.elige(el.dataset.q, el.dataset.v); },
@@ -45,13 +46,13 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   async azarTodo() { for (const q of ["trasfondo", "aptitud", "palabrasT", "herencia", "don", "palabrasH", "nombre", "rasgo", "suceso"]) await this.azar(q); this.e.paso = 2; return this.render(); }
   get enfoques() { const e = this.e; if (!e.libre) return enfoquesDe(TRASFONDOS[e.trasfondo]?.enfoques ?? [], HERENCIAS[e.herencia]?.enfoques ?? []); return Object.fromEntries(Object.keys(C.ENFOQUES).map(k => [k, tamano(6, e.sube.filter(x => x === k).length)])); }
-  get faltan() { const e = this.e; return [[!e.trasfondo, "trasfondo"], [e.aptitud === null, "aptitud"], [!e.pT || !e.eT, "rasgos del trasfondo"], [!e.herencia, "herencia"], [e.don === null, "don"], [!e.pH || !e.eH, "rasgos de la herencia"], [e.libre && e.sube.length < 4, "aumentos de enfoque"], [!e.nombre, "nombre"]].filter(([x]) => x).map(([, t]) => t); }
+  get faltan() { const e = this.e; return [[!e.trasfondo, "trasfondo"], [e.aptitud === null, "aptitud"], [!e.pT || !e.eT, tr("vileborn.UI.RasgosDelTrasfondo")], [!e.herencia, "herencia"], [e.don === null, "don"], [!e.pH || !e.eH, tr("vileborn.UI.RasgosDeLaHerencia")], [e.libre && e.sube.length < 4, tr("vileborn.UI.AumentosDeEnfoque")], [!e.nombre, "nombre"]].filter(([x]) => x).map(([, t]) => t); }
 
   async _prepareContext() {
     const e = this.e, T = TRASFONDOS[e.trasfondo], H = HERENCIAS[e.herencia], nom = k => C.ENFOQUES[k].label, f = this.faltan;
     const palabras = (l, q) => l.map(t => ({ t, q, puesta: e[q] === t }));
     return {
-      e, paso: { [e.paso]: true }, pasos: ["Trasfondo", "Herencia oscura", "Toques finales"].map((label, n) => ({ n, label, actual: n === e.paso, hecho: [e.trasfondo && e.aptitud !== null && e.pT && e.eT, e.herencia && e.don !== null && e.pH && e.eH, !f.length][n] })), clave: e.herencia,
+      e, paso: { [e.paso]: true }, pasos: [tr("vileborn.UI.Trasfondo"), tr("vileborn.UI.HerenciaOscura"), tr("vileborn.UI.ToquesFinales")].map((label, n) => ({ n, label, actual: n === e.paso, hecho: [e.trasfondo && e.aptitud !== null && e.pT && e.eT, e.herencia && e.don !== null && e.pH && e.eH, !f.length][n] })), clave: e.herencia,
       trasfondos: Object.entries(TRASFONDOS).map(([k, t]) => ({ k, label: t.label, lema: t.lema, enfoques: t.enfoques.map(nom).join(" y "), img: hay(`tras-${k}`) ? lamina(`tras-${k}`) : C.icono(`tras-${k}`), manual: hay(`tras-${k}`), puesto: k === e.trasfondo })),
       herencias: Object.entries(HERENCIAS).map(([k, h]) => ({ k, label: h.label, lema: h.lema, enfoques: h.enfoques.map(nom).join(" y "), img: hay(`her-${k}`) ? lamina(`her-${k}`) : `${C.RUTA}/assets/arte/her-${k}.webp`, puesto: k === e.herencia })),
       T: T && { ...T, aptitudes: T.aptitudes.map((a, i) => ({ ...a, i, puesta: i === e.aptitud })), personalidad: palabras(T.personalidad, "pT"), entrenamiento: palabras(T.entrenamiento, "eT") },
@@ -72,7 +73,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
   async terminar() {
-    if (this.faltan.length) return void ui.notifications.warn(`Falta elegir: ${this.faltan.join(", ")}.`);
+    if (this.faltan.length) return void ui.notifications.warn(tr("vileborn.UI.FaltaElegirP", { p: this.faltan.join(", ") }));
     const { actor: d, items } = this.datos(), a = this.actor, viejos = a.items.filter(i => i.type !== "recurso").map(i => i.id);
     if (viejos.length) await a.deleteEmbeddedDocuments("Item", viejos);
     await a.createEmbeddedDocuments("Item", items); await a.update(d);

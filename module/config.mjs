@@ -1,3 +1,4 @@
+import { registraDatos } from "./i18n.mjs";
 /** Datos fijos del sistema. Los números entre paréntesis son páginas del manual. */
 export const ID = "vileborn";
 export const RUTA = `systems/${ID}`;
@@ -55,3 +56,5 @@ export const ENUNCIADO = { herida: "una herida", oscuridad: "herida o estado, a 
 export const PELIGRO = ["La herencia de alguien os salva: cambia uno de sus rasgos de personalidad.", "Alguien acude en vuestra ayuda y quedáis en deuda.", "Caéis en manos enemigas, con vida.", "Ocurre algo terrible mientras no estabais."];
 /** Origen de la Oscuridad (208), resumido. */
 export const ORIGENES = ["Un ritual luminario que salió mal", "El aura del sangreantigua más poderoso de Egas", "Un reflejo de lo peor del alma humana", "La maldición de unos herejes que aplastó el Imperio", "Un estado pasajero que sostiene una alianza de vilipendiados", "Un fenómeno cósmico causado por un cuerpo celeste", "Un experimento para crear vilnacidos", "Una consecuencia de lo que investiga la Orden", "Un pacto entre la Iglesia y los vilipendiados", "Un fenómeno natural, como una grieta tras un terremoto", "Un experimento fallido de las Lucernas", "El preludio de la llegada de la Antiaurelie"];
+
+registraDatos({ ENFOQUES, ESTADOS, DIFICULTADES, OSCURIDAD, MEJORAS, ACTOS, METODOS, CATEGORIAS, MATERIALES, TIPOS_ITEM, TIPOS_MOD, DURACIONES, RIESGOS, REGLAS_DON, REGLAS_APTITUD, ENUNCIADO, PELIGRO, ORIGENES });
